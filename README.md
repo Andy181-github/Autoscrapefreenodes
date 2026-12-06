@@ -1,12 +1,12 @@
 # AutoScrapeFreeNodes
 
 ![Update](https://img.shields.io/badge/更新频率-每6小时-blue)
-![SubsCheck](https://img.shields.io/badge/SubsCheck-1052-green)
-![XiaoXi](https://img.shields.io/badge/XiaoXi-1052-orange)
-![kooker.jp](https://img.shields.io/badge/kooker.jp-1052-purple)
+![SubsCheck](https://img.shields.io/badge/SubsCheck-1017-green)
+![XiaoXi](https://img.shields.io/badge/XiaoXi-1017-orange)
+![kooker.jp](https://img.shields.io/badge/kooker.jp-1017-purple)
 
-> **最后同步时间**：2026/12/06 12:55:48 (北京时间)
-> **ISO 时间**：2026-12-06T04:55:48.057Z
+> **最后同步时间**：2026/12/06 22:55:45 (北京时间)
+> **ISO 时间**：2026-12-06T14:55:45.076Z
 
 ## 项目简介
 
@@ -93,22 +93,22 @@ Windows 本地健康探测（可先用 `-Limit 20` 小批量试跑）：
 - [CI 实测与发布竞态修复记录](docs/ci-probe-and-publish-race-2026-11-02.md)
 
 ### 节点统计
-- **有效节点数**: 1052
+- **有效节点数**: 1017
 - **平均静态特征分（非健康评分）**: 80/100
 
 ### 🌍 地区分布
-- **美国**: 621 nodes
-- **德国**: 153 nodes
-- **荷兰**: 55 nodes
-- **新加坡**: 48 nodes
-- **英国**: 35 nodes
-- **日本**: 32 nodes
-- **香港**: 24 nodes
-- **法国**: 23 nodes
-- **澳大利亚**: 19 nodes
-- **加拿大**: 16 nodes
-- **韩国**: 14 nodes
-- **台湾**: 6 nodes
+- **美国**: 591 nodes
+- **德国**: 146 nodes
+- **新加坡**: 57 nodes
+- **荷兰**: 53 nodes
+- **日本**: 37 nodes
+- **英国**: 27 nodes
+- **法国**: 27 nodes
+- **韩国**: 18 nodes
+- **澳大利亚**: 17 nodes
+- **香港**: 14 nodes
+- **加拿大**: 12 nodes
+- **台湾**: 12 nodes
 - **中国**: 6 nodes
 ### 🚀 订阅链接
 - **Mihomo / Clash Meta**: [mihomo.yaml](https://raw.githubusercontent.com/Andy181-github/AutoScrapeFreeNodes/main/artifacts/subs/mihomo.yaml)
