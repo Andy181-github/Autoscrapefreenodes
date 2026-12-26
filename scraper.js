@@ -1024,7 +1024,8 @@ async function scrapeAllSites() {
     allProxies = allProxies
       .map(normalizeProxyType)
       .filter(p => MIHOMO_TYPES.has(p.type))
-      .map(sanitizeVlessEncryption);
+      .map(sanitizeVlessEncryption)
+      .map(sanitizeAuthPair);
     const clashStdProxies = allProxies
       .filter(p => CLASH_STD_TYPES.has(p.type))
       .map(stripClashStdMetadata);
@@ -1318,11 +1319,8 @@ function stripMihomoMetadata(p) {
     if (!supportedCiphers.has(String(out.cipher || 'auto'))) out.cipher = 'auto';
     else if (out.cipher === undefined) out.cipher = 'auto';
   }
-  // 无效认证值清理
-  for (const f of ['password','username']) {
-    if (out[f] !== undefined && isInvalidAuth(out[f])) delete out[f];
-  }
-  return out;
+  // 无效认证值 + username/password 成对性清理
+  return sanitizeAuthPair(out);
 }
 
 // 标准 Clash (非 Meta) 不接受非协议字段; 剥离内部元数据 + VMess 字段校验
@@ -1356,10 +1354,8 @@ function stripClashStdMetadata(p) {
       out.cipher = 'auto';
     }
   }
-  // 所有协议: 无效 username/password 清理 (字符串 "null"/"None"/空)
-  for (const f of ['password','username']) {
-    if (out[f] !== undefined && isInvalidAuth(out[f])) delete out[f];
-  }
+  // 所有协议: 无效 username/password 清理 + HTTP/SOCKS5 成对性修复
+  sanitizeAuthPair(out);
   // SS: password 缺失时不能伪造
   if (out.type === 'ss' && !out.password) return null;
   // Trojan: password 缺失时不能伪造
@@ -1464,6 +1460,25 @@ function isInvalidAuth(v) {
   if (v === undefined || v === null) return true;
   const s = String(v).trim().toLowerCase();
   return s === 'null' || s === 'none' || s === 'undefined' || s === '';
+}
+
+// HTTP/SOCKS5 认证字段成对性清理 (2026-12 CI 失败修复):
+// 上游订阅可能只提供一侧凭据, 或一侧为 "null"/"None"/空伪值。
+// 仅删除无效值会留下单边 username/password, 触发 validateSubFiles 的
+// "username/password must be supplied together" 校验, 使整批节点无法发布。
+// 统一策略: 清理无效值后若仅剩一侧, 则两侧一并删除 (按无认证节点保留),
+// 避免单个上游脏节点导致全量订阅回滚。
+function sanitizeAuthPair(p) {
+  if (!p || typeof p !== 'object') return p;
+  for (const f of ['password', 'username']) {
+    if (p[f] !== undefined && isInvalidAuth(p[f])) delete p[f];
+  }
+  if ((p.type === 'http' || p.type === 'socks5') &&
+      ((p.username === undefined) !== (p.password === undefined))) {
+    delete p.username;
+    delete p.password;
+  }
+  return p;
 }
 
 function yamlProxyToEntry(p) {
@@ -1612,8 +1627,12 @@ function parseV2rayLineToEntry(line) {
       const hasCreds = atIdx >= 0;
       const creds = hasCreds ? rest.substring(0, atIdx) : "";
       const colonIdx = creds.indexOf(":");
-      const username = hasCreds ? creds.substring(0, colonIdx) : "";
-      const password = hasCreds ? creds.substring(colonIdx + 1) : "";
+      // 只有 user:pass 成对格式才提取凭据; 单段 token (如上游
+      // https://bnVsbDpudWxs@host:443 的 base64 "null:null") 不是合法认证对,
+      // 不得把它误当成单边 password (否则触发发布前校验失败)。
+      const hasAuthPair = hasCreds && colonIdx >= 0;
+      const username = hasAuthPair ? creds.substring(0, colonIdx) : "";
+      const password = hasAuthPair ? creds.substring(colonIdx + 1) : "";
       const srvPort = hasCreds ? rest.substring(atIdx + 1) : rest;
       const hashInSrv = srvPort.indexOf("#");
       const srvClean = hashInSrv >= 0 ? srvPort.substring(0, hashInSrv) : srvPort;
@@ -1897,7 +1916,7 @@ module.exports = {
   MIHOMO_TYPES, CLASH_STD_TYPES,
   isCandidateEligible, getCandidateRejectionReason, batchGeoCheck,
   // 2026-10 Clash 字段完整性修复: 导出供测试
-  stripClashStdMetadata, stripMihomoMetadata, isInvalidAuth, normalizeProxyType,
+  stripClashStdMetadata, stripMihomoMetadata, isInvalidAuth, sanitizeAuthPair, normalizeProxyType,
 
 };
 

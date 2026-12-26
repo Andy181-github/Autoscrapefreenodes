@@ -441,6 +441,54 @@ check('parseV2rayLineToEntry: https URI becomes HTTP with TLS', () => {
 });
 
 // ============================================================
+// Section 10: username/password 成对性 (2026-12 上游脏节点修复)
+// ============================================================
+console.log('\n[10] HTTP/SOCKS5 username/password pairing');
+
+check('stripMihomoMetadata + stripClashStdMetadata: username-only → both removed', () => {
+  const p = { name: 'US_speednode_0232', type: 'http', server: 'fan.365747.xyz', port: 443, username: 'bnVsbDpudWxs', tls: true };
+  for (const fn of [scraper.stripMihomoMetadata, scraper.stripClashStdMetadata]) {
+    const out = fn({ ...p });
+    assert.ok(out, 'node should be kept without auth');
+    assert.strictEqual(out.username, undefined, 'username should be removed');
+    assert.strictEqual(out.password, undefined, 'password should be removed');
+  }
+});
+
+check('stripMihomoMetadata + stripClashStdMetadata: valid user:pass kept', () => {
+  const p = { name: 'valid-http', type: 'socks5', server: 's.example', port: 1080, username: 'user', password: 'pass' };
+  for (const fn of [scraper.stripMihomoMetadata, scraper.stripClashStdMetadata]) {
+    const out = fn({ ...p });
+    assert.strictEqual(out.username, 'user');
+    assert.strictEqual(out.password, 'pass');
+  }
+});
+
+check('parseV2rayLineToEntry: single-token https credentials → no one-sided password', () => {
+  const p = scraper.parseV2rayLineToEntry('https://bnVsbDpudWxs@fan.365747.xyz:443#643');
+  assert.ok(p, 'https URI should parse');
+  assert.ok(scraper.isInvalidAuth(p.username), 'username should be empty');
+  assert.ok(scraper.isInvalidAuth(p.password), 'single token must not become one-sided password');
+  const paired = scraper.parseV2rayLineToEntry('https://user:pass@fan.365747.xyz:443#643');
+  assert.strictEqual(paired.username, 'user');
+  assert.strictEqual(paired.password, 'pass');
+});
+
+check('validateSubFiles: sanitized upstream bad nodes pass full validation', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'asfn-auth-'));
+  const rawYaml = { name: 'US_speednode_0232', type: 'http', server: 'fan.365747.xyz', port: 443, username: 'bnVsbDpudWxs', tls: true };
+  const rawUri = scraper.parseV2rayLineToEntry('https://bnVsbDpudWxs@fan.365747.xyz:443#643');
+  const cleaned = [rawYaml, rawUri].map(p => scraper.stripMihomoMetadata(scraper.sanitizeAuthPair(scraper.normalizeProxyType({ ...p }))));
+  fs.writeFileSync(path.join(d, 'mihomo.yaml'), yaml.dump({ proxies: cleaned }));
+  fs.writeFileSync(path.join(d, 'all.yaml'), yaml.dump({ proxies: cleaned }));
+  fs.writeFileSync(path.join(d, 'base64.txt'), 'http://fan.365747.xyz:443\n');
+  fs.writeFileSync(path.join(d, 'byxiaoxi.txt'), 'http://fan.365747.xyz:443\n');
+  fs.writeFileSync(path.join(d, 'kooker.jp.txt'), 'http://fan.365747.xyz:443\n');
+  assert.deepStrictEqual(scraper.validateSubFiles(d), [], 'sanitized fixtures should pass');
+  fs.rmSync(d, { recursive: true, force: true });
+});
+
+// ============================================================
 // Summary
 // ============================================================
 console.log('\n' + '='.repeat(60));
