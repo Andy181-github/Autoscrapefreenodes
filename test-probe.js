@@ -5,7 +5,7 @@ const path = require('path');
 const os = require('os');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, proxySourceFingerprint, loadSourceAttribution } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, buildSourceAttributionSummary, proxySourceFingerprint, loadSourceAttribution } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(504, ''), 'timeout');
@@ -103,6 +103,14 @@ assert.strictEqual(sourceDiagnostics.abc123.evidence,'sufficient_sample');
 assert.strictEqual(sourceDiagnostics.abc123.byRegionProtocol['de|ss'].evidence,'sufficient_sample');
 assert.strictEqual(sourceDiagnostics.abc123.byRegionProtocol['de|ss'].successRate,0.5);
 assert.strictEqual(JSON.stringify(sourceDiagnostics).includes('password'),false,'source diagnostics must not expose credentials');
+const attributionSummary=buildSourceAttributionSummary([...Array.from({length:18},()=>({sourceId:'abc123'})),...Array.from({length:2},()=>({}))],true);
+assert.deepStrictEqual(attributionSummary,{available:true,matchedNodes:18,unmatchedNodes:2,matchRate:0.9,sourceCount:1});
+const {sourceIdentityFromUrl,sourceIdFromIdentity}=require('./scraper');
+const sourceA=sourceIdentityFromUrl('https://Feed.Example.org/list/a.yaml?token=secret');
+assert.deepStrictEqual(sourceA,{host:'feed.example.org',key:'feed.example.org/list/a.yaml'});
+assert.strictEqual(sourceIdFromIdentity(sourceA),sourceIdFromIdentity(sourceIdentityFromUrl('https://feed.example.org/list/a.yaml?token=rotated')),'query credentials must not affect source identity');
+assert.notStrictEqual(sourceIdFromIdentity(sourceA),sourceIdFromIdentity(sourceIdentityFromUrl('https://feed.example.org/list/b.yaml')),'different feed paths on the same host must remain distinct');
+assert.strictEqual(JSON.stringify(sourceA).includes('secret'),false,'source identity must not retain query credentials');
 fs.rmSync(sourceFixtureDir,{recursive:true,force:true});
 
 

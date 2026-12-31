@@ -648,7 +648,7 @@ function validateSubFiles(tmpDir) {
             else seenNames.add(proxy.name);
             if (typeof proxy.server !== 'string' || !proxy.server.trim()) errors.push(`${label}: missing server`);
             if (!Number.isInteger(proxy.port) || proxy.port < 1 || proxy.port > 65535) errors.push(`${label}: invalid port`);
-            for (const field of ['_region', 'speed', 'latency', 'sourceHeuristicScore', 'qualityScore', 'fraudScore', 'detectLevel', '_orig', '_sourceHost']) {
+            for (const field of ['_region', 'speed', 'latency', 'sourceHeuristicScore', 'qualityScore', 'fraudScore', 'detectLevel', '_orig', '_sourceHost', '_sourceId']) {
               if (proxy[field] !== undefined) errors.push(`${label}: internal metadata '${field}' leaked`);
             }
             for (const field of ['username', 'password']) {
@@ -696,7 +696,8 @@ function cleanupTmpDir(tmpDir) {
   try { fs.removeSync(tmpDir); } catch (e) { /* best effort */ }
 }
 
-function sourceHostFromUrl(value) { try { const raw=String(value||''); const url=new URL(raw.includes('://')?raw:'https://'+raw); return url.hostname.toLowerCase().replace(/^www\./,''); } catch (_) { return ''; } }
+function sourceIdentityFromUrl(value) { try { const raw=String(value||''); const url=new URL(raw.includes('://')?raw:'https://'+raw); const host=url.hostname.toLowerCase().replace(/^www\./,''); const pathname=url.pathname.replace(/\/+$/,'')||'/'; return {host, key:host+pathname}; } catch (_) { return {host:'',key:''}; } }
+function sourceIdFromIdentity(identity) { return identity && identity.host ? crypto.createHash('sha256').update(identity.key).digest('hex').slice(0,16) : ''; }
 function sourceNodeFingerprint(proxy) { const key=[proxy.type||'',proxy.server||'',Number(proxy.port)||'',proxy.name||''].join('|').toLowerCase(); return crypto.createHash('sha256').update(key).digest('hex'); }
 
 async function scrapeAllSites() {
@@ -815,7 +816,7 @@ async function scrapeAllSites() {
             const key = p.name + "|" + (p.server || "") + "|" + (p.port || "");
             if (!proxySet.has(key)) {
               proxySet.add(key);
-              { const entry=convertYamlProxyToEntry(p); if(entry) entry._sourceHost=sourceHostFromUrl(url); allProxies.push(entry); }
+              { const entry=convertYamlProxyToEntry(p); if(entry) { const identity=sourceIdentityFromUrl(url); entry._sourceHost=identity.host; entry._sourceId=sourceIdFromIdentity(identity); allProxies.push(entry); } }
             }
           }
         }
@@ -831,7 +832,7 @@ async function scrapeAllSites() {
         if (!proxySet.has(line)) {
           proxySet.add(line);
           const parsed = parseV2rayLineToEntry(line);
-          if (parsed) { parsed._sourceHost=sourceHostFromUrl(url); allProxies.push(parsed); }
+          if (parsed) { const identity=sourceIdentityFromUrl(url); parsed._sourceHost=identity.host; parsed._sourceId=sourceIdFromIdentity(identity); allProxies.push(parsed); }
         }
       }
     }
@@ -848,7 +849,7 @@ async function scrapeAllSites() {
               const key = ob.tag + "|" + (ob.server || "") + "|" + (ob.port || "");
               if (!proxySet.has(key)) {
                 proxySet.add(key);
-                { const entry=convertSingBoxToEntry(ob); if(entry) entry._sourceHost=sourceHostFromUrl(url); allProxies.push(entry); }
+                { const entry=convertSingBoxToEntry(ob); if(entry) { const identity=sourceIdentityFromUrl(url); entry._sourceHost=identity.host; entry._sourceId=sourceIdFromIdentity(identity); allProxies.push(entry); } }
               }
             }
           }
@@ -1034,9 +1035,9 @@ async function scrapeAllSites() {
       .map(stripClashStdMetadata);
     console.log("  [ProtocolFilter] mihomo.yaml: " + allProxies.length + " | all.yaml (标准Clash): " + clashStdProxies.length);
 
-    // Privacy-safe sidecar: host only, hashed source ID, and node fingerprint; no subscription URL or credentials.
-    const sourceMap={schemaVersion:1,generatedAt:new Date().toISOString(),nodes:{}};
-    for(const proxy of allProxies){ const host=sourceHostFromUrl(proxy._sourceHost); if(!host) continue; const sourceId=crypto.createHash('sha256').update(host).digest('hex').slice(0,16); sourceMap.nodes[sourceNodeFingerprint(proxy)]={sourceId,sourceHost:host}; }
+    // Privacy-safe sidecar: source ID hashes host+path (query excluded); only host and hashes are stored.
+    const sourceMap={schemaVersion:2,generatedAt:new Date().toISOString(),nodes:{}};
+    for(const proxy of allProxies){ if(!proxy._sourceHost||!proxy._sourceId) continue; sourceMap.nodes[sourceNodeFingerprint(proxy)]={sourceId:proxy._sourceId,sourceHost:proxy._sourceHost}; }
 
     const tmpDir = SUBS_DIR + ".tmp." + process.pid;
     fs.ensureDirSync(tmpDir);
@@ -1317,7 +1318,7 @@ function buildUri(p, customName) {
 function stripMihomoMetadata(p) {
   if (!p) return null;
   const out = { ...p };
-  for (const f of ['_region','speed','latency','sourceHeuristicScore','qualityScore','fraudScore','detectLevel','_orig','_sourceHost']) {
+  for (const f of ['_region','speed','latency','sourceHeuristicScore','qualityScore','fraudScore','detectLevel','_orig','_sourceHost','_sourceId']) {
     delete out[f];
   }
   // VMess: normalize mandatory fields for current Mihomo schema.
@@ -1339,7 +1340,7 @@ function stripClashStdMetadata(p) {
   if (!p) return null;
   const out = { ...p };
   // 剥离内部元数据字段 (标准 Clash 不认识这些字段, 会拒载)
-  for (const f of ['_region','speed','latency','sourceHeuristicScore','qualityScore','fraudScore','detectLevel','_orig','_sourceHost']) {
+  for (const f of ['_region','speed','latency','sourceHeuristicScore','qualityScore','fraudScore','detectLevel','_orig','_sourceHost','_sourceId']) {
     delete out[f];
   }
   // VMess 专项校验
@@ -1913,7 +1914,7 @@ function updateREADME(validProxies, output) {
 module.exports = {
   scrapeAllSites, scrapeGithubPagesSite, scrapeAirportNode,
   parseSubscriptions: scrapeAllSites, loadConfig,
-  sha256, detectRegionFromName, detectRegionFromIP,
+  sha256, detectRegionFromName, detectRegionFromIP, sourceIdentityFromUrl, sourceIdFromIdentity,
   parseClashYaml, parseSingBoxJson, parseV2rayTxt,
   mergeAndDeduplicate, generateRenamedContent,
   buildMihomoConfig,

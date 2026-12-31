@@ -214,11 +214,12 @@ check('stripClashStdMetadata: VMess cipher="auto" → kept', () => {
 console.log('\n[4] stripMihomoMetadata — mihomo.yaml field hygiene');
 
 check('stripMihomoMetadata: metadata stripped, alterId filled', () => {
-  const p = { name: 'test', type: 'vmess', server: 's.example', port: 443, uuid: 'u1', _region: 'us', sourceHeuristicScore: 90, qualityScore: 80, speed: 'fast', fraudScore: 5, detectLevel: 'tcp', latency: 0, _sourceHost: 'feed.example.org' };
+  const p = { name: 'test', type: 'vmess', server: 's.example', port: 443, uuid: 'u1', _region: 'us', sourceHeuristicScore: 90, qualityScore: 80, speed: 'fast', fraudScore: 5, detectLevel: 'tcp', latency: 0, _sourceHost: 'feed.example.org', _sourceId: 'source-hash-123' };
   const out = scraper.stripMihomoMetadata(p);
   assert.ok(out);
   assert.strictEqual(out._region, undefined);
   assert.strictEqual(out._sourceHost, undefined, 'source attribution metadata must not leak into subscription YAML');
+  assert.strictEqual(out._sourceId, undefined, 'source identity hash must not leak into subscription YAML');
   assert.strictEqual(out.sourceHeuristicScore, undefined);
   assert.strictEqual(out.qualityScore, undefined, 'legacy health-score metadata must be stripped');
   assert.strictEqual(out._sourceHost, undefined, 'source hostname must never leak into subscription output');

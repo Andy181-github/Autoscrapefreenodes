@@ -64,6 +64,7 @@ function resolveProxyRegion(proxy) {
 }
 function proxySourceFingerprint(proxy) { const key=[proxy.type||'',proxy.server||'',Number(proxy.port)||'',proxy.name||''].join('|').toLowerCase(); return crypto.createHash('sha256').update(key).digest('hex'); }
 function loadSourceAttribution(inputPath,proxies) { const file=path.join(path.dirname(inputPath),'source-map.json'); if(!fs.existsSync(file)) return {available:false,byName:new Map()}; try { const doc=JSON.parse(fs.readFileSync(file,'utf8')); const nodes=doc&&doc.nodes&&typeof doc.nodes==='object'?doc.nodes:{}; const byName=new Map(); for(const proxy of proxies){const item=nodes[proxySourceFingerprint(proxy)];if(item&&item.sourceId&&item.sourceHost)byName.set(proxy.name,item);} return {available:true,byName}; } catch (_) { return {available:false,byName:new Map()}; } }
+function buildSourceAttributionSummary(results, available) { const matched=results.filter(node=>node.sourceId); const sourceIds=new Set(matched.map(node=>node.sourceId)); return {available:!!available,matchedNodes:matched.length,unmatchedNodes:results.length-matched.length,matchRate:results.length?Number((matched.length/results.length).toFixed(3)):0,sourceCount:sourceIds.size}; }
 function aggregateFailureBySource(results,minNodes=20) { const groups={}; for(const node of results){if(!node.sourceId)continue;const g=groups[node.sourceId]||(groups[node.sourceId]={sourceId:node.sourceId,sourceHost:node.sourceHost,nodes:0,attempts:0,successes:0,failures:0,protocols:{},regions:{},failureCounts:{},byRegionProtocol:{}});g.nodes++;const protocol=String(node.protocol||node.type||'unknown').toLowerCase();g.protocols[protocol]=(g.protocols[protocol]||0)+1;const region=String(node.region||'unknown').toLowerCase();g.regions[region]=(g.regions[region]||0)+1;const dimKey=region+'|'+protocol;const dim=g.byRegionProtocol[dimKey]||(g.byRegionProtocol[dimKey]={region,protocol,nodes:0,attempts:0,successes:0,failures:0,failureCounts:{}});dim.nodes++;for(const sample of node.samples||[]){g.attempts++;dim.attempts++;if(sample.ok){g.successes++;dim.successes++;}else{g.failures++;dim.failures++;const reason=sample.failure||'unknown';g.failureCounts[reason]=(g.failureCounts[reason]||0)+1;dim.failureCounts[reason]=(dim.failureCounts[reason]||0)+1;}}}for(const g of Object.values(groups)){g.successRate=g.attempts?Number((g.successes/g.attempts).toFixed(3)):null;g.evidence=g.nodes>=minNodes?'sufficient_sample':'insufficient_sample';g.minNodes=minNodes;for(const d of Object.values(g.byRegionProtocol)){d.successRate=d.attempts?Number((d.successes/d.attempts).toFixed(3)):null;d.evidence=d.nodes>=minNodes?'sufficient_sample':'insufficient_sample';d.minNodes=minNodes;}}return Object.fromEntries(Object.entries(groups).sort((a,b)=>b[1].nodes-a[1].nodes)); }
 
 function summarizeNode(proxy, samples, configuredTargetCount = 2) {
@@ -361,7 +362,7 @@ async function main() {
     for (const node of results) for (const failure of node.failures) failureCounts[failure] = (failureCounts[failure] || 0) + 1;
     const statusCounts = { stable: stable.length, working: working.length - stable.length, unreliable: unreliable.length, insufficient_data: insufficientData.length };
     const report = {
-      schemaVersion: 3, mode: a.mode || 'cloud', startedAt, completedAt: new Date().toISOString(),
+      schemaVersion: 4, mode: a.mode || 'cloud', startedAt, completedAt: new Date().toISOString(),
       mihomoVersion, source: path.basename(input),
       qualityModel: {
         name: 'asfn-health-quality-v2', range: '0-100',
@@ -384,6 +385,8 @@ async function main() {
         meanQualityScore: qualityScores.length ? Number((qualityScores.reduce((sum, x) => sum + x, 0) / qualityScores.length).toFixed(1)) : null,
         medianQualityScore: median(qualityScores), statusCounts, failureCounts
       },
+      sourceAttribution: buildSourceAttributionSummary(results, sourceAttribution.available),
+      failureBySource: aggregateFailureBySource(results),
       nodes: results,
       classification: buildClassificationSummary(results).dimensions,
       targetHealth: analyzeTargetHealth(results, opts.targets),
@@ -391,9 +394,11 @@ async function main() {
       failureByRegionProtocol: aggregateFailureByRegionProtocol(results)
     };
     fs.writeFileSync(path.join(outputDir, 'classification.json'), JSON.stringify({
-      schemaVersion: 1, generatedAt: report.completedAt, mode: report.mode,
+      schemaVersion: 2, generatedAt: report.completedAt, mode: report.mode,
       inputTotal: report.summary.inputTotal, tested: report.summary.tested,
       dimensions: report.classification,
+      sourceAttribution: report.sourceAttribution,
+      failureBySource: report.failureBySource,
       targetHealth: report.targetHealth,
       failureByProtocol: report.failureByProtocol,
       failureByRegionProtocol: report.failureByRegionProtocol
@@ -414,4 +419,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error('[Probe] Failed: ' + e.message); process.exitCode = 1; });
-module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, proxySourceFingerprint, loadSourceAttribution };
+module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, buildSourceAttributionSummary, proxySourceFingerprint, loadSourceAttribution };
