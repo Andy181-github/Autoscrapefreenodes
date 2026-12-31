@@ -1,55 +1,55 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T10:15:11.369Z",
+  "generatedAt": "2026-12-31T10:43:36.275Z",
   "mode": "cloud",
-  "inputTotal": 1694,
-  "tested": 1694,
+  "inputTotal": 1700,
+  "tested": 1700,
   "dimensions": {
     "protocol": {
       "vless": {
-        "total": 607,
-        "stable": 11,
-        "working": 10,
-        "unreliable": 586,
+        "total": 615,
+        "stable": 14,
+        "working": 7,
+        "unreliable": 594,
         "insufficientData": 0,
         "qualityEligible": 21,
-        "meanQualityScore": 2.7
+        "meanQualityScore": 3
       },
       "vmess": {
-        "total": 506,
-        "stable": 147,
-        "working": 2,
-        "unreliable": 357,
+        "total": 504,
+        "stable": 146,
+        "working": 4,
+        "unreliable": 354,
         "insufficientData": 0,
-        "qualityEligible": 149,
-        "meanQualityScore": 22.6
+        "qualityEligible": 150,
+        "meanQualityScore": 22.8
       },
       "http": {
-        "total": 319,
-        "stable": 216,
+        "total": 318,
+        "stable": 215,
         "working": 0,
         "unreliable": 103,
         "insufficientData": 0,
-        "qualityEligible": 216,
+        "qualityEligible": 215,
         "meanQualityScore": 51
       },
       "ss": {
-        "total": 245,
-        "stable": 190,
-        "working": 26,
-        "unreliable": 29,
+        "total": 246,
+        "stable": 202,
+        "working": 23,
+        "unreliable": 21,
         "insufficientData": 0,
-        "qualityEligible": 216,
-        "meanQualityScore": 67.5
+        "qualityEligible": 225,
+        "meanQualityScore": 68.8
       },
       "trojan": {
         "total": 10,
         "stable": 1,
-        "working": 1,
-        "unreliable": 8,
+        "working": 0,
+        "unreliable": 9,
         "insufficientData": 0,
-        "qualityEligible": 2,
-        "meanQualityScore": 13.5
+        "qualityEligible": 1,
+        "meanQualityScore": 11.6
       },
       "socks5": {
         "total": 7,
@@ -63,40 +63,40 @@
     },
     "region": {
       "us": {
-        "total": 937,
-        "stable": 191,
-        "working": 6,
+        "total": 936,
+        "stable": 189,
+        "working": 7,
         "unreliable": 740,
         "insufficientData": 0,
-        "qualityEligible": 197,
-        "meanQualityScore": 16.3
+        "qualityEligible": 196,
+        "meanQualityScore": 16.4
       },
       "de": {
-        "total": 292,
-        "stable": 188,
-        "working": 7,
+        "total": 295,
+        "stable": 193,
+        "working": 5,
         "unreliable": 97,
         "insufficientData": 0,
-        "qualityEligible": 195,
-        "meanQualityScore": 50.4
+        "qualityEligible": 198,
+        "meanQualityScore": 50.6
       },
       "uk": {
-        "total": 105,
+        "total": 106,
         "stable": 69,
         "working": 3,
-        "unreliable": 33,
+        "unreliable": 34,
         "insufficientData": 0,
         "qualityEligible": 72,
-        "meanQualityScore": 51
+        "meanQualityScore": 51.1
       },
       "nl": {
         "total": 100,
         "stable": 37,
-        "working": 0,
-        "unreliable": 63,
+        "working": 1,
+        "unreliable": 62,
         "insufficientData": 0,
-        "qualityEligible": 37,
-        "meanQualityScore": 28.2
+        "qualityEligible": 38,
+        "meanQualityScore": 28.6
       },
       "sg": {
         "total": 91,
@@ -105,43 +105,43 @@
         "unreliable": 45,
         "insufficientData": 0,
         "qualityEligible": 46,
-        "meanQualityScore": 38.3
+        "meanQualityScore": 38.2
       },
       "jp": {
         "total": 62,
-        "stable": 5,
-        "working": 17,
-        "unreliable": 40,
+        "stable": 12,
+        "working": 16,
+        "unreliable": 34,
         "insufficientData": 0,
-        "qualityEligible": 22,
-        "meanQualityScore": 28.6
+        "qualityEligible": 28,
+        "meanQualityScore": 32.7
       },
       "fr": {
-        "total": 46,
-        "stable": 14,
-        "working": 2,
-        "unreliable": 30,
+        "total": 50,
+        "stable": 16,
+        "working": 1,
+        "unreliable": 33,
         "insufficientData": 0,
-        "qualityEligible": 16,
-        "meanQualityScore": 26.6
+        "qualityEligible": 17,
+        "meanQualityScore": 25.2
       },
       "ca": {
         "total": 21,
-        "stable": 11,
-        "working": 2,
+        "stable": 13,
+        "working": 0,
         "unreliable": 8,
         "insufficientData": 0,
         "qualityEligible": 13,
-        "meanQualityScore": 45.5
+        "meanQualityScore": 47.3
       },
       "hk": {
         "total": 13,
         "stable": 2,
-        "working": 1,
-        "unreliable": 10,
+        "working": 0,
+        "unreliable": 11,
         "insufficientData": 0,
-        "qualityEligible": 3,
-        "meanQualityScore": 16.2
+        "qualityEligible": 2,
+        "meanQualityScore": 14.8
       },
       "au": {
         "total": 10,
@@ -150,7 +150,7 @@
         "unreliable": 7,
         "insufficientData": 0,
         "qualityEligible": 3,
-        "meanQualityScore": 22.6
+        "meanQualityScore": 22.7
       },
       "cn": {
         "total": 8,
@@ -159,7 +159,7 @@
         "unreliable": 7,
         "insufficientData": 0,
         "qualityEligible": 1,
-        "meanQualityScore": 9.3
+        "meanQualityScore": 9.4
       },
       "kr": {
         "total": 5,
@@ -171,88 +171,88 @@
         "meanQualityScore": 15
       },
       "tw": {
-        "total": 4,
-        "stable": 1,
+        "total": 3,
+        "stable": 0,
         "working": 0,
         "unreliable": 3,
         "insufficientData": 0,
-        "qualityEligible": 1,
-        "meanQualityScore": 18.8
+        "qualityEligible": 0,
+        "meanQualityScore": 0
       }
     }
   },
   "targetHealth": [
     {
       "target": "https://www.gstatic.com/generate_204",
-      "attempts": 6776,
-      "successes": 2436,
-      "failures": 4340,
-      "successRate": 0.36,
-      "failureRate": 0.64,
+      "attempts": 6800,
+      "successes": 2469,
+      "failures": 4331,
+      "successRate": 0.363,
+      "failureRate": 0.637,
       "failureCounts": {
-        "proxy_unavailable": 4033,
-        "timeout": 307
+        "proxy_unavailable": 4048,
+        "timeout": 283
       },
       "status": "observed"
     },
     {
       "target": "https://cp.cloudflare.com/generate_204",
-      "attempts": 6776,
-      "successes": 2450,
-      "failures": 4326,
-      "successRate": 0.362,
-      "failureRate": 0.638,
+      "attempts": 6800,
+      "successes": 2479,
+      "failures": 4321,
+      "successRate": 0.365,
+      "failureRate": 0.635,
       "failureCounts": {
-        "proxy_unavailable": 4037,
-        "timeout": 289
+        "proxy_unavailable": 4049,
+        "timeout": 272
       },
       "status": "observed"
     }
   ],
   "failureByProtocol": {
     "vless": {
-      "nodes": 607,
-      "attempts": 4856,
-      "successes": 174,
-      "failures": 4682,
+      "nodes": 615,
+      "attempts": 4920,
+      "successes": 195,
+      "failures": 4725,
       "failureCounts": {
-        "proxy_unavailable": 4484,
-        "timeout": 198
+        "proxy_unavailable": 4526,
+        "timeout": 199
       },
-      "successRate": 0.036
+      "successRate": 0.04
     },
     "http": {
-      "nodes": 319,
-      "attempts": 2552,
-      "successes": 1728,
+      "nodes": 318,
+      "attempts": 2544,
+      "successes": 1720,
       "failures": 824,
       "failureCounts": {
         "timeout": 32,
         "proxy_unavailable": 792
       },
-      "successRate": 0.677
+      "successRate": 0.676
     },
     "trojan": {
       "nodes": 10,
       "attempts": 80,
-      "successes": 15,
-      "failures": 65,
+      "successes": 12,
+      "failures": 68,
       "failureCounts": {
-        "timeout": 3,
-        "proxy_unavailable": 62
+        "timeout": 4,
+        "proxy_unavailable": 64
       },
-      "successRate": 0.188
+      "successRate": 0.15
     },
     "vmess": {
-      "nodes": 506,
-      "attempts": 4048,
-      "successes": 1204,
-      "failures": 2844,
+      "nodes": 504,
+      "attempts": 4032,
+      "successes": 1210,
+      "failures": 2822,
       "failureCounts": {
-        "proxy_unavailable": 2673,
-        "timeout": 171
+        "proxy_unavailable": 2659,
+        "timeout": 163
       },
-      "successRate": 0.297
+      "successRate": 0.3
     },
     "socks5": {
       "nodes": 7,
@@ -265,32 +265,32 @@
       "successRate": 0.429
     },
     "ss": {
-      "nodes": 245,
-      "attempts": 1960,
-      "successes": 1741,
-      "failures": 219,
+      "nodes": 246,
+      "attempts": 1968,
+      "successes": 1787,
+      "failures": 181,
       "failureCounts": {
-        "timeout": 192,
-        "proxy_unavailable": 27
+        "timeout": 157,
+        "proxy_unavailable": 24
       },
-      "successRate": 0.888
+      "successRate": 0.908
     }
   },
   "failureByRegionProtocol": {
     "us|vmess": {
       "region": "us",
       "protocol": "vmess",
-      "nodes": 396,
-      "attempts": 3168,
-      "successes": 612,
-      "failures": 2556,
-      "successRate": 0.193,
+      "nodes": 395,
+      "attempts": 3160,
+      "successes": 617,
+      "failures": 2543,
+      "successRate": 0.195,
       "failureCounts": {
-        "proxy_unavailable": 2411,
-        "timeout": 145
+        "proxy_unavailable": 2406,
+        "timeout": 137
       },
       "regionSources": {
-        "node_name": 396
+        "node_name": 395
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -300,11 +300,11 @@
       "protocol": "vless",
       "nodes": 382,
       "attempts": 3056,
-      "successes": 89,
-      "failures": 2967,
-      "successRate": 0.029,
+      "successes": 86,
+      "failures": 2970,
+      "successRate": 0.028,
       "failureCounts": {
-        "proxy_unavailable": 2888,
+        "proxy_unavailable": 2891,
         "timeout": 79
       },
       "regionSources": {
@@ -357,8 +357,8 @@
       "failures": 46,
       "successRate": 0.943,
       "failureCounts": {
-        "proxy_unavailable": 21,
-        "timeout": 25
+        "timeout": 22,
+        "proxy_unavailable": 24
       },
       "regionSources": {
         "node_name": 100
@@ -369,17 +369,17 @@
     "de|vless": {
       "region": "de",
       "protocol": "vless",
-      "nodes": 68,
-      "attempts": 544,
-      "successes": 32,
-      "failures": 512,
-      "successRate": 0.059,
+      "nodes": 72,
+      "attempts": 576,
+      "successes": 50,
+      "failures": 526,
+      "successRate": 0.087,
       "failureCounts": {
-        "proxy_unavailable": 479,
-        "timeout": 33
+        "proxy_unavailable": 496,
+        "timeout": 30
       },
       "regionSources": {
-        "node_name": 68
+        "node_name": 72
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -428,8 +428,8 @@
       "failures": 360,
       "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 352,
-        "timeout": 8
+        "proxy_unavailable": 351,
+        "timeout": 9
       },
       "regionSources": {
         "node_name": 45
@@ -442,12 +442,11 @@
       "protocol": "ss",
       "nodes": 39,
       "attempts": 312,
-      "successes": 167,
-      "failures": 145,
-      "successRate": 0.535,
+      "successes": 199,
+      "failures": 113,
+      "successRate": 0.638,
       "failureCounts": {
-        "timeout": 141,
-        "proxy_unavailable": 4
+        "timeout": 113
       },
       "regionSources": {
         "node_name": 39
@@ -458,17 +457,17 @@
     "uk|vless": {
       "region": "uk",
       "protocol": "vless",
-      "nodes": 30,
-      "attempts": 240,
-      "successes": 18,
-      "failures": 222,
-      "successRate": 0.075,
+      "nodes": 31,
+      "attempts": 248,
+      "successes": 21,
+      "failures": 227,
+      "successRate": 0.085,
       "failureCounts": {
-        "proxy_unavailable": 184,
-        "timeout": 38
+        "proxy_unavailable": 192,
+        "timeout": 35
       },
       "regionSources": {
-        "node_name": 30
+        "node_name": 31
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -478,12 +477,11 @@
       "protocol": "ss",
       "nodes": 29,
       "attempts": 232,
-      "successes": 228,
-      "failures": 4,
-      "successRate": 0.983,
+      "successes": 231,
+      "failures": 1,
+      "successRate": 0.996,
       "failureCounts": {
-        "timeout": 2,
-        "proxy_unavailable": 2
+        "timeout": 1
       },
       "regionSources": {
         "node_name": 29
@@ -511,17 +509,17 @@
     "fr|vless": {
       "region": "fr",
       "protocol": "vless",
-      "nodes": 23,
-      "attempts": 184,
+      "nodes": 26,
+      "attempts": 208,
       "successes": 0,
-      "failures": 184,
+      "failures": 208,
       "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 183,
+        "proxy_unavailable": 207,
         "timeout": 1
       },
       "regionSources": {
-        "node_name": 23
+        "node_name": 26
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -531,12 +529,12 @@
       "protocol": "vless",
       "nodes": 21,
       "attempts": 168,
-      "successes": 27,
-      "failures": 141,
-      "successRate": 0.161,
+      "successes": 30,
+      "failures": 138,
+      "successRate": 0.179,
       "failureCounts": {
-        "timeout": 15,
-        "proxy_unavailable": 126
+        "proxy_unavailable": 121,
+        "timeout": 17
       },
       "regionSources": {
         "node_name": 21
@@ -549,11 +547,11 @@
       "protocol": "ss",
       "nodes": 19,
       "attempts": 152,
-      "successes": 138,
-      "failures": 14,
-      "successRate": 0.908,
+      "successes": 143,
+      "failures": 9,
+      "successRate": 0.941,
       "failureCounts": {
-        "timeout": 14
+        "timeout": 9
       },
       "regionSources": {
         "node_name": 19
@@ -576,37 +574,19 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "de|vmess": {
-      "region": "de",
-      "protocol": "vmess",
-      "nodes": 14,
-      "attempts": 112,
-      "successes": 29,
-      "failures": 83,
-      "successRate": 0.259,
-      "failureCounts": {
-        "timeout": 11,
-        "proxy_unavailable": 72
-      },
-      "regionSources": {
-        "node_name": 14
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
     "fr|ss": {
       "region": "fr",
       "protocol": "ss",
-      "nodes": 14,
-      "attempts": 112,
-      "successes": 106,
-      "failures": 6,
-      "successRate": 0.946,
+      "nodes": 15,
+      "attempts": 120,
+      "successes": 109,
+      "failures": 11,
+      "successRate": 0.908,
       "failureCounts": {
-        "timeout": 6
+        "timeout": 11
       },
       "regionSources": {
-        "node_name": 14
+        "node_name": 15
       },
       "evidence": "insufficient_sample",
       "minNodes": 20
@@ -620,10 +600,29 @@
       "failures": 112,
       "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 112
+        "proxy_unavailable": 108,
+        "timeout": 4
       },
       "regionSources": {
         "node_name": 14
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "de|vmess": {
+      "region": "de",
+      "protocol": "vmess",
+      "nodes": 13,
+      "attempts": 104,
+      "successes": 32,
+      "failures": 72,
+      "successRate": 0.308,
+      "failureCounts": {
+        "timeout": 8,
+        "proxy_unavailable": 64
+      },
+      "regionSources": {
+        "node_name": 13
       },
       "evidence": "insufficient_sample",
       "minNodes": 20
@@ -650,12 +649,10 @@
       "protocol": "ss",
       "nodes": 10,
       "attempts": 80,
-      "successes": 77,
-      "failures": 3,
-      "successRate": 0.963,
-      "failureCounts": {
-        "timeout": 3
-      },
+      "successes": 80,
+      "failures": 0,
+      "successRate": 1,
+      "failureCounts": {},
       "regionSources": {
         "node_name": 10
       },
@@ -671,8 +668,8 @@
       "failures": 64,
       "successRate": 0,
       "failureCounts": {
-        "timeout": 16,
-        "proxy_unavailable": 48
+        "proxy_unavailable": 48,
+        "timeout": 16
       },
       "regionSources": {
         "node_name": 8
@@ -773,8 +770,8 @@
       "failures": 24,
       "successRate": 0.4,
       "failureCounts": {
-        "proxy_unavailable": 22,
-        "timeout": 2
+        "proxy_unavailable": 21,
+        "timeout": 3
       },
       "regionSources": {
         "node_name": 5
@@ -804,12 +801,12 @@
       "protocol": "vmess",
       "nodes": 4,
       "attempts": 32,
-      "successes": 11,
-      "failures": 21,
-      "successRate": 0.344,
+      "successes": 12,
+      "failures": 20,
+      "successRate": 0.375,
       "failureCounts": {
         "proxy_unavailable": 16,
-        "timeout": 5
+        "timeout": 4
       },
       "regionSources": {
         "node_name": 4
@@ -856,10 +853,11 @@
       "protocol": "vmess",
       "nodes": 3,
       "attempts": 24,
-      "successes": 8,
-      "failures": 16,
-      "successRate": 0.333,
+      "successes": 5,
+      "failures": 19,
+      "successRate": 0.208,
       "failureCounts": {
+        "timeout": 3,
         "proxy_unavailable": 16
       },
       "regionSources": {
@@ -939,12 +937,12 @@
       "protocol": "trojan",
       "nodes": 2,
       "attempts": 16,
-      "successes": 7,
-      "failures": 9,
-      "successRate": 0.438,
+      "successes": 4,
+      "failures": 12,
+      "successRate": 0.25,
       "failureCounts": {
-        "timeout": 3,
-        "proxy_unavailable": 6
+        "timeout": 4,
+        "proxy_unavailable": 8
       },
       "regionSources": {
         "node_name": 2
@@ -1093,21 +1091,6 @@
       "failureCounts": {
         "proxy_unavailable": 8
       },
-      "regionSources": {
-        "node_name": 1
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "tw|http": {
-      "region": "tw",
-      "protocol": "http",
-      "nodes": 1,
-      "attempts": 8,
-      "successes": 8,
-      "failures": 0,
-      "successRate": 1,
-      "failureCounts": {},
       "regionSources": {
         "node_name": 1
       },
