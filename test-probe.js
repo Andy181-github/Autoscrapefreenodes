@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(504, ''), 'timeout');
@@ -70,6 +70,14 @@ const targetDiagnostics = analyzeTargetHealth([
 ], ['https://target-a.invalid', 'https://target-b.invalid']);
 assert.strictEqual(targetDiagnostics[0].status, 'suspected_target_issue', 'a broadly failing target should be flagged when an independent target works');
 assert.strictEqual(targetDiagnostics[1].status, 'observed');
+const failureDiagnostics = aggregateFailureDiagnostics([
+  { protocol: 'vless', samples: [{ ok: false, failure: 'timeout' }, { ok: false, failure: 'proxy_unavailable' }, { ok: true }] },
+  { protocol: 'ss', samples: [{ ok: true }, { ok: false, failure: 'tls_error' }] }
+]);
+assert.deepStrictEqual(failureDiagnostics.vless.failureCounts, { timeout: 1, proxy_unavailable: 1 });
+assert.strictEqual(failureDiagnostics.vless.attempts, 3);
+assert.strictEqual(failureDiagnostics.vless.successRate, 0.333);
+assert.deepStrictEqual(failureDiagnostics.ss.failureCounts, { tls_error: 1 });
 assert.strictEqual(targetDiagnostics[0].failures, 24);
 const lowSampleTarget = analyzeTargetHealth([{ samples: [{ target: 'https://target-a.invalid', ok: false }] }], ['https://target-a.invalid']);
 assert.strictEqual(lowSampleTarget[0].status, 'insufficient_data', 'small target samples must not trigger outage classification');
