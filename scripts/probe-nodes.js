@@ -171,7 +171,37 @@ function aggregateFailureDiagnostics(results) {
     group.successRate = group.attempts ? Number((group.successes / group.attempts).toFixed(3)) : null;
   }
   return groups;
-}function buildClassificationSummary(results) {
+}
+function aggregateFailureByRegionProtocol(results, minNodes = 20) {
+  const groups = new Map();
+  for (const node of results) {
+    const region = String(node.region || node._region || 'unknown').toLowerCase();
+    const protocol = String(node.protocol || node.type || 'unknown').toLowerCase();
+    const key = region + '|' + protocol;
+    if (!groups.has(key)) groups.set(key, { region, protocol, nodes: 0, attempts: 0, successes: 0, failures: 0, failureCounts: {}, regionSources: {} });
+    const group = groups.get(key);
+    group.nodes++;
+    const regionSource = String(node.regionSource || 'unknown');
+    group.regionSources[regionSource] = (group.regionSources[regionSource] || 0) + 1;
+    for (const sample of node.samples || []) {
+      group.attempts++;
+      if (sample.ok) group.successes++;
+      else {
+        group.failures++;
+        const reason = sample.failure || 'unknown';
+        group.failureCounts[reason] = (group.failureCounts[reason] || 0) + 1;
+      }
+    }
+  }
+  return Object.fromEntries([...groups.entries()].sort((a, b) => b[1].nodes - a[1].nodes || a[0].localeCompare(b[0])).map(([key, group]) => [key, {
+    region: group.region, protocol: group.protocol, nodes: group.nodes, attempts: group.attempts,
+    successes: group.successes, failures: group.failures,
+    successRate: group.attempts ? Number((group.successes / group.attempts).toFixed(3)) : null,
+    failureCounts: group.failureCounts, regionSources: group.regionSources,
+    evidence: group.nodes >= minNodes ? 'sufficient_sample' : 'insufficient_sample', minNodes
+  }]));
+}
+function buildClassificationSummary(results) {
   return { schemaVersion: 1, dimensions: {
     protocol: aggregateDimension(results, 'protocol'),
     region: aggregateDimension(results, 'region')
@@ -351,14 +381,16 @@ async function main() {
       nodes: results,
       classification: buildClassificationSummary(results).dimensions,
       targetHealth: analyzeTargetHealth(results, opts.targets),
-    failureByProtocol: aggregateFailureDiagnostics(results)
+      failureByProtocol: aggregateFailureDiagnostics(results),
+      failureByRegionProtocol: aggregateFailureByRegionProtocol(results)
     };
     fs.writeFileSync(path.join(outputDir, 'classification.json'), JSON.stringify({
       schemaVersion: 1, generatedAt: report.completedAt, mode: report.mode,
       inputTotal: report.summary.inputTotal, tested: report.summary.tested,
       dimensions: report.classification,
       targetHealth: report.targetHealth,
-      failureByProtocol: report.failureByProtocol
+      failureByProtocol: report.failureByProtocol,
+      failureByRegionProtocol: report.failureByRegionProtocol
     }, null, 2) + '\n');
     fs.writeFileSync(path.join(outputDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     const toYamlProxies = selected => selectTierProxies(proxies, selected);
@@ -376,4 +408,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error('[Probe] Failed: ' + e.message); process.exitCode = 1; });
-module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics };
+module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol };

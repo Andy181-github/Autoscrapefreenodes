@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(504, ''), 'timeout');
@@ -78,6 +78,16 @@ assert.deepStrictEqual(failureDiagnostics.vless.failureCounts, { timeout: 1, pro
 assert.strictEqual(failureDiagnostics.vless.attempts, 3);
 assert.strictEqual(failureDiagnostics.vless.successRate, 0.333);
 assert.deepStrictEqual(failureDiagnostics.ss.failureCounts, { tls_error: 1 });
+const regionProtocolDiagnostics = aggregateFailureByRegionProtocol([
+  ...Array.from({ length: 20 }, () => ({ region: 'de', regionSource: 'node_name', protocol: 'ss', samples: [{ ok: true }, { ok: false, failure: 'timeout' }] })),
+  { region: 'jp', regionSource: 'source_metadata', protocol: 'vless', samples: [{ ok: false, failure: 'proxy_unavailable' }] }
+]);
+assert.strictEqual(regionProtocolDiagnostics['de|ss'].nodes, 20);
+assert.strictEqual(regionProtocolDiagnostics['de|ss'].successRate, 0.5);
+assert.strictEqual(regionProtocolDiagnostics['de|ss'].evidence, 'sufficient_sample');
+assert.deepStrictEqual(regionProtocolDiagnostics['de|ss'].regionSources, { node_name: 20 });
+assert.strictEqual(regionProtocolDiagnostics['jp|vless'].evidence, 'insufficient_sample', 'small region/protocol groups must be visibly flagged');
+
 assert.strictEqual(targetDiagnostics[0].failures, 24);
 const lowSampleTarget = analyzeTargetHealth([{ samples: [{ target: 'https://target-a.invalid', ok: false }] }], ['https://target-a.invalid']);
 assert.strictEqual(lowSampleTarget[0].status, 'insufficient_data', 'small target samples must not trigger outage classification');
