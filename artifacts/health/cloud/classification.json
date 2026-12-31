@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31T08:33:55.100Z",
+  "mode": "cloud",
+  "inputTotal": 1691,
+  "tested": 1691,
+  "dimensions": {
+    "protocol": {
+      "vless": {
+        "total": 614,
+        "stable": 16,
+        "working": 9,
+        "unreliable": 589,
+        "insufficientData": 0,
+        "qualityEligible": 25,
+        "meanQualityScore": 3.3
+      },
+      "vmess": {
+        "total": 506,
+        "stable": 147,
+        "working": 4,
+        "unreliable": 355,
+        "insufficientData": 0,
+        "qualityEligible": 151,
+        "meanQualityScore": 22.9
+      },
+      "http": {
+        "total": 302,
+        "stable": 197,
+        "working": 1,
+        "unreliable": 104,
+        "insufficientData": 0,
+        "qualityEligible": 198,
+        "meanQualityScore": 49.4
+      },
+      "ss": {
+        "total": 251,
+        "stable": 196,
+        "working": 21,
+        "unreliable": 34,
+        "insufficientData": 0,
+        "qualityEligible": 217,
+        "meanQualityScore": 66.5
+      },
+      "trojan": {
+        "total": 9,
+        "stable": 1,
+        "working": 0,
+        "unreliable": 8,
+        "insufficientData": 0,
+        "qualityEligible": 1,
+        "meanQualityScore": 9.4
+      },
+      "socks5": {
+        "total": 8,
+        "stable": 4,
+        "working": 0,
+        "unreliable": 4,
+        "insufficientData": 0,
+        "qualityEligible": 4,
+        "meanQualityScore": 37.3
+      },
+      "hysteria2": {
+        "total": 1,
+        "stable": 0,
+        "working": 0,
+        "unreliable": 1,
+        "insufficientData": 0,
+        "qualityEligible": 0,
+        "meanQualityScore": 0
+      }
+    },
+    "region": {
+      "unknown": {
+        "total": 1691,
+        "stable": 561,
+        "working": 35,
+        "unreliable": 1095,
+        "insufficientData": 0,
+        "qualityEligible": 596,
+        "meanQualityScore": 27
+      }
+    }
+  },
+  "targetHealth": [
+    {
+      "target": "https://www.gstatic.com/generate_204",
+      "attempts": 6764,
+      "successes": 2385,
+      "failures": 4379,
+      "successRate": 0.353,
+      "failureRate": 0.647,
+      "failureCounts": {
+        "timeout": 319,
+        "http_error": 4060
+      },
+      "status": "observed"
+    },
+    {
+      "target": "https://cp.cloudflare.com/generate_204",
+      "attempts": 6764,
+      "successes": 2419,
+      "failures": 4345,
+      "successRate": 0.358,
+      "failureRate": 0.642,
+      "failureCounts": {
+        "timeout": 287,
+        "http_error": 4058
+      },
+      "status": "observed"
+    }
+  ]
+}
