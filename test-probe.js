@@ -6,9 +6,14 @@ assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyP
 const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
+assert.strictEqual(classifyFailure(504, ''), 'timeout');
 assert.strictEqual(classifyFailure(502, 'TLS handshake failed'), 'tls_error');
 assert.strictEqual(classifyFailure(401, 'authentication failed'), 'auth_error');
-assert.strictEqual(classifyFailure(502, 'upstream error'), 'http_error');
+assert.strictEqual(classifyFailure(400, 'invalid expected status'), 'mihomo_bad_request');
+assert.strictEqual(classifyFailure(404, 'proxy not found'), 'proxy_not_found');
+assert.strictEqual(classifyFailure(429, 'too many requests'), 'rate_limited');
+assert.strictEqual(classifyFailure(503, 'URL test failed'), 'proxy_unavailable');
+assert.strictEqual(classifyFailure(502, 'upstream error'), 'mihomo_server_error');
 assert.strictEqual(median([50, 10, 30]), 30);
 assert.strictEqual(median([10, 30, 50, 70]), 40);
 assert.strictEqual(medianAbsoluteDeviation([100, 110, 120, 130, 140, 150, 160, 170]), 20);

@@ -20,11 +20,20 @@ function parseArgs(argv) {
 }
 function classifyFailure(statusCode, message) {
   const t = String(message || '').toLowerCase();
-  if (/timeout|timed out|deadline exceeded|context deadline/.test(t)) return 'timeout';
+  // Prefer concrete transport/protocol evidence over the wrapper HTTP status.
+  if (/timeout|timed out|deadline exceeded|context deadline/.test(t) || statusCode === 504) return 'timeout';
   if (/tls|x509|certificate|handshake/.test(t)) return 'tls_error';
   if (/auth|unauthorized|authentication|password|user name/.test(t)) return 'auth_error';
   if (/no such host|dns|lookup .* failed|name resolution/.test(t)) return 'dns_error';
   if (/connection refused|network is unreachable|no route to host|connection reset/.test(t)) return 'connect_error';
+  // Mihomo /proxies/{name}/delay: 400 invalid query, 404 proxy not loaded,
+  // 503 URLTest failed (node could not connect/respond), 504 test timeout.
+  // Diagnostic labels only: they do not independently change node score.
+  if (statusCode === 400) return 'mihomo_bad_request';
+  if (statusCode === 404) return 'proxy_not_found';
+  if (statusCode === 429) return 'rate_limited';
+  if (statusCode === 503) return 'proxy_unavailable';
+  if (statusCode >= 500) return 'mihomo_server_error';
   if (statusCode >= 400) return 'http_error';
   return 'proxy_error';
 }
