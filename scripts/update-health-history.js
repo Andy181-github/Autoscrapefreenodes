@@ -52,7 +52,7 @@ function updateHistory(report, existing = {}, now = new Date(), retentionDays = 
     const previous = Array.isArray(history[id]) ? history[id] : [];
     previous.push({ at, status: node.status || 'unknown', qualityScore: Number.isFinite(node.qualityScore) ? node.qualityScore : null,
       latencyMs: Number.isFinite(node.latencyMs) ? node.latencyMs : null, successRate: Number.isFinite(node.successRate) ? node.successRate : null,
-      protocol: String(node.protocol || node.type).toLowerCase(), region: String(node.region || 'unknown').toLowerCase() });
+      protocol: String(node.protocol || node.type).toLowerCase(), region: String(node.region || 'unknown').toLowerCase(), regionSource: String(node.regionSource || 'unknown') });
     const deduped = new Map(previous.filter(x => Number.isFinite(Date.parse(x.at)) && Date.parse(x.at) >= cutoff).map(x => [x.at, x]));
     history[id] = [...deduped.values()].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   }
@@ -61,7 +61,7 @@ function updateHistory(report, existing = {}, now = new Date(), retentionDays = 
     if (kept.length) history[id] = kept;
     else delete history[id];
   }
-  const summaries = Object.entries(history).map(([id, rows]) => ({ id, ...summarizeHistory(rows), protocol: rows[rows.length - 1].protocol, region: rows[rows.length - 1].region }));
+  const summaries = Object.entries(history).map(([id, rows]) => ({ id, ...summarizeHistory(rows), protocol: rows[rows.length - 1].protocol, region: rows[rows.length - 1].region, regionSource: rows[rows.length - 1].regionSource || 'unknown' }));
   const dimensions = {};
   for (const field of ['protocol', 'region']) {
     dimensions[field] = {};

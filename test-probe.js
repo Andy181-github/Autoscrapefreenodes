@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(502, 'TLS handshake failed'), 'tls_error');
@@ -24,6 +24,10 @@ function samples(successes, attempts = 8) {
 }
 const proxy = { name: 'fixture', type: 'ss', server: '127.0.0.1', port: 8388 };
 const perfect = summarizeNode(proxy, samples(8));
+const inferredRegion = summarizeNode({ ...proxy, name: '🇺🇸美国|fixture|Q77' }, samples(8));
+assert.strictEqual(inferredRegion.region, 'us', 'region should be recovered from the preserved proxy name when Clash YAML strips custom metadata');
+assert.strictEqual(inferredRegion.regionSource, 'node_name');
+assert.deepStrictEqual(resolveProxyRegion({ ...proxy, _region: 'jp', name: '🇺🇸美国' }), { region: 'jp', regionSource: 'source_metadata' }, 'explicit source metadata takes precedence over inferred name');
 assert.strictEqual(perfect.status, 'stable');
 assert.strictEqual(perfect.successRate, 1);
 assert.strictEqual(perfect.attempts, 8);

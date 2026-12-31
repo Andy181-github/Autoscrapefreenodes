@@ -4,6 +4,7 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const http = require('http'), net = require('net'), crypto = require('crypto');
 const { spawn } = require('child_process');
 const yaml = require('js-yaml');
+const { detectRegionFromName } = require('../scraper');
 const DEFAULT_TARGETS = ['https://www.gstatic.com/generate_204', 'https://cp.cloudflare.com/generate_204'];
 const PROJECT_CONFIG = (() => { try { return require('../config.json'); } catch (_) { return {}; } })();
 const DEFAULT_MIN_QUALITY_SCORE = Number(PROJECT_CONFIG.settings && PROJECT_CONFIG.settings.minQualityScore);
@@ -44,6 +45,14 @@ function medianAbsoluteDeviation(values, center = median(values)) {
   if (!values.length || center === null) return null;
   return median(values.map(value => Math.abs(value - center)));
 }
+function resolveProxyRegion(proxy) {
+  const explicit = String(proxy && (proxy._region || proxy.region) || '').trim().toLowerCase();
+  if (explicit && explicit !== 'unknown') return { region: explicit, regionSource: 'source_metadata' };
+  const inferred = detectRegionFromName(proxy && proxy.name || '');
+  return inferred && inferred !== 'unknown'
+    ? { region: inferred, regionSource: 'node_name' }
+    : { region: 'unknown', regionSource: 'unknown' };
+}
 function summarizeNode(proxy, samples, configuredTargetCount = 2) {
   const ok = samples.filter(x => x.ok), delays = ok.map(x => x.delayMs).filter(Number.isFinite);
   const attempts = samples.length, successes = ok.length;
@@ -75,7 +84,7 @@ function summarizeNode(proxy, samples, configuredTargetCount = 2) {
   else if (posteriorMean >= 0.6 && confidenceLowerBound95 >= 0.3 && allTargetsPassed) status = 'working';
   return {
     name: proxy.name, type: proxy.type, protocol: String(proxy.type || 'unknown').toLowerCase(),
-    region: String(proxy._region || proxy.region || 'unknown').toLowerCase(), server: proxy.server, port: Number(proxy.port),
+    ...resolveProxyRegion(proxy), server: proxy.server, port: Number(proxy.port),
     attempts, successes, successRate: Number(rate.toFixed(3)),
     posteriorSuccessRate: Number(posteriorMean.toFixed(3)),
     confidenceLowerBound95: Number(confidenceLowerBound95.toFixed(3)),
@@ -338,4 +347,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error('[Probe] Failed: ' + e.message); process.exitCode = 1; });
-module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth };
+module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion };
