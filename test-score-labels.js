@@ -116,11 +116,28 @@ function testScoreNamesAndYamlReferences() {
   }
 }
 
+function testNodeClassification() {
+  const summary = probe.buildClassificationSummary([
+    { type: 'vless', region: 'us', status: 'stable', qualityScore: 91 },
+    { type: 'vless', region: 'us', status: 'working', qualityScore: 72 },
+    { type: 'vmess', region: 'jp', status: 'unreliable', qualityScore: 25 },
+    { type: 'vmess', region: 'unknown', status: 'insufficient_data', qualityScore: null }
+  ]);
+  assert.strictEqual(summary.schemaVersion, 1);
+  assert.deepStrictEqual(summary.dimensions.protocol.vless, {
+    total: 2, stable: 1, working: 1, unreliable: 0, insufficientData: 0,
+    qualityEligible: 2, meanQualityScore: 81.5
+  });
+  assert.strictEqual(summary.dimensions.region.unknown.insufficientData, 1);
+  assert.strictEqual(summary.dimensions.protocol.vmess.unreliable, 1);
+}
+
 (async () => {
   testCandidateFilters();
   await testFraudScoreCoversDomains();
   testQualityTierSelection();
   testScoreNamesAndYamlReferences();
+  testNodeClassification();
   console.log('Score/filter/name tests passed.');
 })().catch(error => {
   console.error(error);

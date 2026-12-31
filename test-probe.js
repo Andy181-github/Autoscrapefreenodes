@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(502, 'TLS handshake failed'), 'tls_error');
@@ -53,6 +53,17 @@ assert.ok(perfect.qualityScore > working.qualityScore);
 const singleTarget = samples(8).map(x => ({ ...x, target: 'https://only-one.invalid' }));
 assert.strictEqual(summarizeNode(proxy, singleTarget).status, 'unreliable');
 assert.strictEqual(summarizeNode(proxy, singleTarget).targetCoverage, 0.5, 'coverage must be measured against configured targets, not observed targets');
+const targetDiagnostics = analyzeTargetHealth([
+  ...Array.from({ length: 24 }, (_, i) => ({ samples: [
+    { target: 'https://target-a.invalid', ok: false, failure: 'http_error' },
+    { target: 'https://target-b.invalid', ok: true }
+  ] }))
+], ['https://target-a.invalid', 'https://target-b.invalid']);
+assert.strictEqual(targetDiagnostics[0].status, 'suspected_target_issue', 'a broadly failing target should be flagged when an independent target works');
+assert.strictEqual(targetDiagnostics[1].status, 'observed');
+assert.strictEqual(targetDiagnostics[0].failures, 24);
+const lowSampleTarget = analyzeTargetHealth([{ samples: [{ target: 'https://target-a.invalid', ok: false }] }], ['https://target-a.invalid']);
+assert.strictEqual(lowSampleTarget[0].status, 'insufficient_data', 'small target samples must not trigger outage classification');
 (async () => {
   let active = 0, peak = 0;
   const values = await mapLimit([1,2,3,4,5,6], 2, async n => {

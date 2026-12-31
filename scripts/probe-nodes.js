@@ -74,7 +74,8 @@ function summarizeNode(proxy, samples, configuredTargetCount = 2) {
   else if (confidenceLowerBound95 >= 0.65 && allTargetsPassed) status = 'stable';
   else if (posteriorMean >= 0.6 && confidenceLowerBound95 >= 0.3 && allTargetsPassed) status = 'working';
   return {
-    name: proxy.name, type: proxy.type, server: proxy.server, port: Number(proxy.port),
+    name: proxy.name, type: proxy.type, protocol: String(proxy.type || 'unknown').toLowerCase(),
+    region: String(proxy._region || proxy.region || 'unknown').toLowerCase(), server: proxy.server, port: Number(proxy.port),
     attempts, successes, successRate: Number(rate.toFixed(3)),
     posteriorSuccessRate: Number(posteriorMean.toFixed(3)),
     confidenceLowerBound95: Number(confidenceLowerBound95.toFixed(3)),
@@ -113,6 +114,62 @@ function selectTierProxies(proxies, selectedResults) {
     return scoreB - scoreA || latencyA - latencyB;
   });
 }
+function aggregateDimension(results, field) {
+  const groups = new Map();
+  for (const node of results) {
+    const fallback = field === 'protocol' ? node.type : node._region;
+    const key = String(node[field] || fallback || 'unknown').toLowerCase();
+    if (!groups.has(key)) groups.set(key, { total: 0, stable: 0, working: 0, unreliable: 0, insufficientData: 0, qualityEligible: 0, scores: [] });
+    const group = groups.get(key);
+    group.total++;
+    if (node.status === 'stable') group.stable++;
+    else if (node.status === 'working') group.working++;
+    else if (node.status === 'insufficient_data') group.insufficientData++;
+    else group.unreliable++;
+    if ((node.status === 'stable' || node.status === 'working') && Number.isFinite(node.qualityScore)) group.qualityEligible++;
+    if (Number.isFinite(node.qualityScore)) group.scores.push(node.qualityScore);
+  }
+  return Object.fromEntries([...groups.entries()].sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0])).map(([key, value]) => [key, {
+    total: value.total, stable: value.stable, working: value.working, unreliable: value.unreliable,
+    insufficientData: value.insufficientData, qualityEligible: value.qualityEligible,
+    meanQualityScore: value.scores.length ? Number((value.scores.reduce((sum, score) => sum + score, 0) / value.scores.length).toFixed(1)) : null
+  }]));
+}
+function buildClassificationSummary(results) {
+  return { schemaVersion: 1, dimensions: {
+    protocol: aggregateDimension(results, 'protocol'),
+    region: aggregateDimension(results, 'region')
+  } };
+}
+// Cross-node target diagnostics: identify a likely bad probe endpoint without
+// silently treating its failures as node failures or changing quality scores.
+function analyzeTargetHealth(results, targets, minSamples = 20) {
+  const stats = new Map(targets.map(target => [target, { attempts: 0, successes: 0, failures: 0, failureCounts: {} }]));
+  for (const node of results) for (const sample of node.samples || []) {
+    if (!stats.has(sample.target)) continue;
+    const item = stats.get(sample.target);
+    item.attempts++;
+    if (sample.ok) item.successes++;
+    else {
+      item.failures++;
+      const reason = sample.failure || 'unknown';
+      item.failureCounts[reason] = (item.failureCounts[reason] || 0) + 1;
+    }
+  }
+  const rows = [...stats.entries()].map(([target, item]) => ({
+    target, attempts: item.attempts, successes: item.successes, failures: item.failures,
+    successRate: item.attempts ? Number((item.successes / item.attempts).toFixed(3)) : null,
+    failureRate: item.attempts ? Number((item.failures / item.attempts).toFixed(3)) : null,
+    failureCounts: item.failureCounts
+  }));
+  return rows.map(row => {
+    const alternativeHealthy = rows.some(other => other.target !== row.target && other.attempts >= minSamples && other.successRate >= 0.5);
+    const suspectedUnavailable = row.attempts >= minSamples && row.failureRate >= 0.9 && alternativeHealthy;
+    return { ...row, status: row.attempts < minSamples ? 'insufficient_data' : suspectedUnavailable ? 'suspected_target_issue' : 'observed' };
+  });
+}
+
+
 function requestJson(port, secret, requestPath, timeoutMs) {
   return new Promise((resolve, reject) => {
     const req = http.request({ host: '127.0.0.1', port, path: requestPath, method: 'GET',
@@ -255,8 +312,16 @@ async function main() {
         meanQualityScore: qualityScores.length ? Number((qualityScores.reduce((sum, x) => sum + x, 0) / qualityScores.length).toFixed(1)) : null,
         medianQualityScore: median(qualityScores), statusCounts, failureCounts
       },
-      nodes: results
+      nodes: results,
+      classification: buildClassificationSummary(results).dimensions,
+      targetHealth: analyzeTargetHealth(results, opts.targets)
     };
+    fs.writeFileSync(path.join(outputDir, 'classification.json'), JSON.stringify({
+      schemaVersion: 1, generatedAt: report.completedAt, mode: report.mode,
+      inputTotal: report.summary.inputTotal, tested: report.summary.tested,
+      dimensions: report.classification,
+      targetHealth: report.targetHealth
+    }, null, 2) + '\n');
     fs.writeFileSync(path.join(outputDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     const toYamlProxies = selected => selectTierProxies(proxies, selected);
     fs.writeFileSync(path.join(outputDir, 'working.yaml'), yaml.dump({ proxies: toYamlProxies(working) }, { lineWidth: -1, noRefs: true }));
@@ -273,4 +338,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error('[Probe] Failed: ' + e.message); process.exitCode = 1; });
-module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies };
+module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth };

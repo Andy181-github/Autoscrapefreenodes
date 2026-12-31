@@ -32,7 +32,7 @@ GitHub Actions 使用 Node.js 24，每 6 小时自动运行一次，也支持手
 - 工作流：[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 - 手动运行：[GitHub Actions](https://github.com/Andy181-github/Autoscrapefreenodes/actions)
 - 订阅文件：`artifacts/subs/`
-- 云端健康报告与分层结果：`artifacts/health/cloud/`
+- 云端健康报告与分层结果：`artifacts/health/cloud/`（含 `report.json`、`classification.json`、`history.json`、working/stable/quality）
 
 ## 项目结构
 
@@ -54,7 +54,7 @@ AutoScrapeFreeNodes/
 ├── config.json                 # 订阅来源及采集设置
 ├── artifacts/
 │   ├── subs/                   # 对外发布的订阅文件
-│   └── health/cloud/           # 云端探测报告和分层订阅
+│   └── health/cloud/           # 云端探测报告、协议/地区分类、14天历史质量和分层订阅
 ├── data/historical.json        # 节点历史数据
 ├── docs/                       # 使用说明、审计记录和历史归档
 └── .github/workflows/          # 自动更新与发布工作流

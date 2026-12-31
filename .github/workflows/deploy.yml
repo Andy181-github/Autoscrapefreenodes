@@ -81,7 +81,7 @@ jobs:
       # 使用官方 Mihomo 稳定版真实解析生成的订阅; 不依赖 YAML parser 代替内核校验
       - name: Mihomo 内核兼容性验证
         run: |
-          MIHOMO_VERSION=v1.19.33
+          MIHOMO_VERSION=v1.19.36
           curl -fsSL "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-v1-${MIHOMO_VERSION}.gz" -o /tmp/mihomo.gz
           gzip -dc /tmp/mihomo.gz > /tmp/mihomo
           chmod +x /tmp/mihomo
@@ -103,6 +103,7 @@ jobs:
       - name: 云端 Mihomo 真实节点检测
         run: |
           node scripts/probe-nodes.js --mode cloud --input artifacts/subs/mihomo.yaml --output-dir artifacts/health/cloud --mihomo-bin /tmp/mihomo --timeout 5000 --rounds 4 --concurrency 40
+          node scripts/update-health-history.js --report artifacts/health/cloud/report.json --history data/health-history.json --output artifacts/health/cloud/history.json --retention-days 14
 
       # 将真实探测分数写入节点名称；未达到最小样本量的节点标记 Q?，不伪造分数。
       # 同步更新 Mihomo proxy-groups 引用，并再次用真实内核校验重命名后的配置。
@@ -158,8 +159,8 @@ jobs:
           git config --local user.name "GitHub Action"
           # 订阅产物位于 artifacts/subs/ 且被 .gitignore, 需 -f 强制暂存
           git add -f artifacts/subs/mihomo.yaml artifacts/subs/all.yaml artifacts/subs/base64.txt artifacts/subs/byxiaoxi.txt artifacts/subs/kooker.jp.txt
-          git add -f artifacts/health/cloud/report.json artifacts/health/cloud/working.yaml artifacts/health/cloud/stable.yaml artifacts/health/cloud/quality.yaml
-          git add README.md config.json data/historical.json
+          git add -f artifacts/health/cloud/report.json artifacts/health/cloud/classification.json artifacts/health/cloud/history.json artifacts/health/cloud/working.yaml artifacts/health/cloud/stable.yaml artifacts/health/cloud/quality.yaml
+          git add README.md config.json data/historical.json data/health-history.json
           # 仅在暂存区有变更时提交并发布。
           # workflow_dispatch 若从非 main 分支启动，不允许把该分支产物写回 main。
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then
