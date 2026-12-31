@@ -1,9 +1,11 @@
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
+const path = require('path');
+const os = require('os');
 const config = JSON.parse(fs.readFileSync(require.resolve('./config.json'), 'utf8'));
 assert.strictEqual(Object.prototype.hasOwnProperty.call(config.settings, 'proxyProbe'), false, 'unused proxyProbe settings must not remain exposed as if configurable');
-const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol } = require('./scripts/probe-nodes');
+const { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, proxySourceFingerprint, loadSourceAttribution } = require('./scripts/probe-nodes');
 assert.strictEqual(classifyFailure(503, 'connection refused'), 'connect_error');
 assert.strictEqual(classifyFailure(504, 'context deadline exceeded'), 'timeout');
 assert.strictEqual(classifyFailure(504, ''), 'timeout');
@@ -87,6 +89,22 @@ assert.strictEqual(regionProtocolDiagnostics['de|ss'].successRate, 0.5);
 assert.strictEqual(regionProtocolDiagnostics['de|ss'].evidence, 'sufficient_sample');
 assert.deepStrictEqual(regionProtocolDiagnostics['de|ss'].regionSources, { node_name: 20 });
 assert.strictEqual(regionProtocolDiagnostics['jp|vless'].evidence, 'insufficient_sample', 'small region/protocol groups must be visibly flagged');
+const sourceFixtureDir=fs.mkdtempSync(path.join(os.tmpdir(),'asfn-source-map-'));
+const sourceFixture={name:'source-fixture',type:'ss',server:'node.example',port:443};
+const sourceFingerprint=proxySourceFingerprint(sourceFixture);
+fs.writeFileSync(path.join(sourceFixtureDir,'source-map.json'),JSON.stringify({schemaVersion:1,nodes:{[sourceFingerprint]:{sourceId:'abc123',sourceHost:'feed.example.org'}}}));
+const sourceLoaded=loadSourceAttribution(path.join(sourceFixtureDir,'mihomo.yaml'),[sourceFixture]);
+assert.strictEqual(sourceLoaded.available,true);
+assert.deepStrictEqual(sourceLoaded.byName.get('source-fixture'),{sourceId:'abc123',sourceHost:'feed.example.org'});
+const sourceDiagnostics=aggregateFailureBySource(Array.from({length:20},()=>({sourceId:'abc123',sourceHost:'feed.example.org',protocol:'ss',region:'de',samples:[{ok:true},{ok:false,failure:'timeout'}]})));
+assert.strictEqual(sourceDiagnostics.abc123.nodes,20);
+assert.strictEqual(sourceDiagnostics.abc123.successRate,0.5);
+assert.strictEqual(sourceDiagnostics.abc123.evidence,'sufficient_sample');
+assert.strictEqual(sourceDiagnostics.abc123.byRegionProtocol['de|ss'].evidence,'sufficient_sample');
+assert.strictEqual(sourceDiagnostics.abc123.byRegionProtocol['de|ss'].successRate,0.5);
+assert.strictEqual(JSON.stringify(sourceDiagnostics).includes('password'),false,'source diagnostics must not expose credentials');
+fs.rmSync(sourceFixtureDir,{recursive:true,force:true});
+
 
 assert.strictEqual(targetDiagnostics[0].failures, 24);
 const lowSampleTarget = analyzeTargetHealth([{ samples: [{ target: 'https://target-a.invalid', ok: false }] }], ['https://target-a.invalid']);

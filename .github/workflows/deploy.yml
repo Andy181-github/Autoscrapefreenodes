@@ -158,7 +158,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           # 订阅产物位于 artifacts/subs/ 且被 .gitignore, 需 -f 强制暂存
-          git add -f artifacts/subs/mihomo.yaml artifacts/subs/all.yaml artifacts/subs/base64.txt artifacts/subs/byxiaoxi.txt artifacts/subs/kooker.jp.txt
+          git add -f artifacts/subs/mihomo.yaml artifacts/subs/all.yaml artifacts/subs/base64.txt artifacts/subs/byxiaoxi.txt artifacts/subs/kooker.jp.txt artifacts/subs/source-map.json
           git add -f artifacts/health/cloud/report.json artifacts/health/cloud/classification.json artifacts/health/cloud/history.json artifacts/health/cloud/working.yaml artifacts/health/cloud/stable.yaml artifacts/health/cloud/quality.yaml
           git add README.md config.json data/historical.json data/health-history.json
           # 仅在暂存区有变更时提交并发布。

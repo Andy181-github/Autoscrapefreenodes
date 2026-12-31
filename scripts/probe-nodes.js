@@ -62,6 +62,10 @@ function resolveProxyRegion(proxy) {
     ? { region: inferred, regionSource: 'node_name' }
     : { region: 'unknown', regionSource: 'unknown' };
 }
+function proxySourceFingerprint(proxy) { const key=[proxy.type||'',proxy.server||'',Number(proxy.port)||'',proxy.name||''].join('|').toLowerCase(); return crypto.createHash('sha256').update(key).digest('hex'); }
+function loadSourceAttribution(inputPath,proxies) { const file=path.join(path.dirname(inputPath),'source-map.json'); if(!fs.existsSync(file)) return {available:false,byName:new Map()}; try { const doc=JSON.parse(fs.readFileSync(file,'utf8')); const nodes=doc&&doc.nodes&&typeof doc.nodes==='object'?doc.nodes:{}; const byName=new Map(); for(const proxy of proxies){const item=nodes[proxySourceFingerprint(proxy)];if(item&&item.sourceId&&item.sourceHost)byName.set(proxy.name,item);} return {available:true,byName}; } catch (_) { return {available:false,byName:new Map()}; } }
+function aggregateFailureBySource(results,minNodes=20) { const groups={}; for(const node of results){if(!node.sourceId)continue;const g=groups[node.sourceId]||(groups[node.sourceId]={sourceId:node.sourceId,sourceHost:node.sourceHost,nodes:0,attempts:0,successes:0,failures:0,protocols:{},regions:{},failureCounts:{},byRegionProtocol:{}});g.nodes++;const protocol=String(node.protocol||node.type||'unknown').toLowerCase();g.protocols[protocol]=(g.protocols[protocol]||0)+1;const region=String(node.region||'unknown').toLowerCase();g.regions[region]=(g.regions[region]||0)+1;const dimKey=region+'|'+protocol;const dim=g.byRegionProtocol[dimKey]||(g.byRegionProtocol[dimKey]={region,protocol,nodes:0,attempts:0,successes:0,failures:0,failureCounts:{}});dim.nodes++;for(const sample of node.samples||[]){g.attempts++;dim.attempts++;if(sample.ok){g.successes++;dim.successes++;}else{g.failures++;dim.failures++;const reason=sample.failure||'unknown';g.failureCounts[reason]=(g.failureCounts[reason]||0)+1;dim.failureCounts[reason]=(dim.failureCounts[reason]||0)+1;}}}for(const g of Object.values(groups)){g.successRate=g.attempts?Number((g.successes/g.attempts).toFixed(3)):null;g.evidence=g.nodes>=minNodes?'sufficient_sample':'insufficient_sample';g.minNodes=minNodes;for(const d of Object.values(g.byRegionProtocol)){d.successRate=d.attempts?Number((d.successes/d.attempts).toFixed(3)):null;d.evidence=d.nodes>=minNodes?'sufficient_sample':'insufficient_sample';d.minNodes=minNodes;}}return Object.fromEntries(Object.entries(groups).sort((a,b)=>b[1].nodes-a[1].nodes)); }
+
 function summarizeNode(proxy, samples, configuredTargetCount = 2) {
   const ok = samples.filter(x => x.ok), delays = ok.map(x => x.delayMs).filter(Number.isFinite);
   const attempts = samples.length, successes = ok.length;
@@ -312,6 +316,7 @@ async function main() {
   const sourceProxies = Array.isArray(doc.proxies) ? doc.proxies.filter(p => p && p.name && p.server && p.port) : [];
   const limit = Math.max(0, Number(a.limit || 0));
   const proxies = limit > 0 ? sourceProxies.slice(0, limit) : sourceProxies;
+  const sourceAttribution=loadSourceAttribution(input,proxies);
   if (!proxies.length) throw new Error('No valid proxies in input subscription');
   const requestedMinScore = Number(a['min-quality-score']);
   const configuredMinScore = Number.isFinite(DEFAULT_MIN_QUALITY_SCORE) ? DEFAULT_MIN_QUALITY_SCORE : 60;
@@ -340,6 +345,7 @@ async function main() {
     const startedAt = new Date().toISOString(); let completed = 0;
     const results = await mapLimit(proxies, opts.concurrency, async p => {
       const result = await probeOne(p, port, secret, opts); completed++;
+      const source=sourceAttribution.byName.get(p.name); if(source){result.sourceId=source.sourceId;result.sourceHost=source.sourceHost;}
       if (completed % 50 === 0 || completed === proxies.length) process.stdout.write('[Probe] ' + completed + '/' + proxies.length + '\r');
       return result;
     });
@@ -408,4 +414,4 @@ async function main() {
   }
 }
 if (require.main === module) main().catch(e => { console.error('[Probe] Failed: ' + e.message); process.exitCode = 1; });
-module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol };
+module.exports = { classifyFailure, median, medianAbsoluteDeviation, wilsonLowerBound, summarizeNode, mapLimit, selectQualityNodes, sortByQuality, selectTierProxies, aggregateDimension, buildClassificationSummary, analyzeTargetHealth, resolveProxyRegion, aggregateFailureDiagnostics, aggregateFailureByRegionProtocol, aggregateFailureBySource, proxySourceFingerprint, loadSourceAttribution };
