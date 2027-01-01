@@ -1,180 +1,189 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T23:04:14.762Z",
+  "generatedAt": "2027-01-01T04:47:05.684Z",
   "mode": "cloud",
-  "inputTotal": 1670,
-  "tested": 1670,
+  "inputTotal": 1686,
+  "tested": 1686,
   "dimensions": {
     "protocol": {
       "vless": {
-        "total": 589,
-        "stable": 16,
-        "working": 5,
-        "unreliable": 568,
+        "total": 612,
+        "stable": 27,
+        "working": 6,
+        "unreliable": 579,
         "insufficientData": 0,
-        "qualityEligible": 21,
-        "meanQualityScore": 3
+        "qualityEligible": 33,
+        "meanQualityScore": 4.7
       },
       "vmess": {
-        "total": 491,
-        "stable": 125,
-        "working": 5,
-        "unreliable": 361,
+        "total": 495,
+        "stable": 123,
+        "working": 7,
+        "unreliable": 365,
         "insufficientData": 0,
         "qualityEligible": 130,
-        "meanQualityScore": 20.1
+        "meanQualityScore": 19.8
       },
       "http": {
-        "total": 333,
-        "stable": 234,
+        "total": 314,
+        "stable": 207,
         "working": 3,
-        "unreliable": 96,
+        "unreliable": 104,
         "insufficientData": 0,
-        "qualityEligible": 237,
-        "meanQualityScore": 53.4
+        "qualityEligible": 210,
+        "meanQualityScore": 50.4
       },
       "ss": {
-        "total": 239,
-        "stable": 183,
-        "working": 13,
-        "unreliable": 43,
+        "total": 241,
+        "stable": 188,
+        "working": 11,
+        "unreliable": 42,
         "insufficientData": 0,
-        "qualityEligible": 196,
-        "meanQualityScore": 65.1
+        "qualityEligible": 199,
+        "meanQualityScore": 65.7
       },
       "trojan": {
-        "total": 12,
-        "stable": 1,
-        "working": 1,
-        "unreliable": 10,
+        "total": 15,
+        "stable": 0,
+        "working": 0,
+        "unreliable": 15,
         "insufficientData": 0,
-        "qualityEligible": 2,
-        "meanQualityScore": 11
+        "qualityEligible": 0,
+        "meanQualityScore": 8.4
       },
       "socks5": {
-        "total": 6,
-        "stable": 2,
+        "total": 8,
+        "stable": 0,
         "working": 0,
-        "unreliable": 4,
+        "unreliable": 8,
         "insufficientData": 0,
-        "qualityEligible": 2,
-        "meanQualityScore": 24.5
+        "qualityEligible": 0,
+        "meanQualityScore": 0
+      },
+      "hysteria2": {
+        "total": 1,
+        "stable": 0,
+        "working": 1,
+        "unreliable": 0,
+        "insufficientData": 0,
+        "qualityEligible": 1,
+        "meanQualityScore": 53
       }
     },
     "region": {
       "us": {
-        "total": 904,
-        "stable": 188,
-        "working": 10,
-        "unreliable": 706,
+        "total": 901,
+        "stable": 176,
+        "working": 11,
+        "unreliable": 714,
         "insufficientData": 0,
-        "qualityEligible": 198,
-        "meanQualityScore": 16.8
+        "qualityEligible": 187,
+        "meanQualityScore": 16
       },
       "de": {
         "total": 295,
-        "stable": 193,
-        "working": 1,
-        "unreliable": 101,
+        "stable": 191,
+        "working": 6,
+        "unreliable": 98,
         "insufficientData": 0,
-        "qualityEligible": 194,
-        "meanQualityScore": 49.9
-      },
-      "nl": {
-        "total": 107,
-        "stable": 47,
-        "working": 0,
-        "unreliable": 60,
-        "insufficientData": 0,
-        "qualityEligible": 47,
-        "meanQualityScore": 33.6
+        "qualityEligible": 197,
+        "meanQualityScore": 50.7
       },
       "uk": {
-        "total": 96,
-        "stable": 58,
-        "working": 1,
-        "unreliable": 37,
+        "total": 113,
+        "stable": 63,
+        "working": 0,
+        "unreliable": 50,
         "insufficientData": 0,
-        "qualityEligible": 59,
-        "meanQualityScore": 46.5
+        "qualityEligible": 63,
+        "meanQualityScore": 42.3
+      },
+      "nl": {
+        "total": 94,
+        "stable": 33,
+        "working": 0,
+        "unreliable": 61,
+        "insufficientData": 0,
+        "qualityEligible": 33,
+        "meanQualityScore": 26.7
       },
       "sg": {
-        "total": 87,
+        "total": 89,
         "stable": 44,
-        "working": 4,
-        "unreliable": 39,
+        "working": 2,
+        "unreliable": 43,
         "insufficientData": 0,
-        "qualityEligible": 48,
-        "meanQualityScore": 39.8
+        "qualityEligible": 46,
+        "meanQualityScore": 39.2
       },
       "jp": {
-        "total": 63,
-        "stable": 0,
-        "working": 8,
-        "unreliable": 55,
+        "total": 70,
+        "stable": 2,
+        "working": 9,
+        "unreliable": 59,
         "insufficientData": 0,
-        "qualityEligible": 8,
-        "meanQualityScore": 18.9
+        "qualityEligible": 11,
+        "meanQualityScore": 21.9
       },
       "fr": {
-        "total": 56,
-        "stable": 18,
-        "working": 1,
-        "unreliable": 37,
+        "total": 59,
+        "stable": 21,
+        "working": 0,
+        "unreliable": 38,
         "insufficientData": 0,
-        "qualityEligible": 19,
-        "meanQualityScore": 26
+        "qualityEligible": 21,
+        "meanQualityScore": 27.6
       },
       "ca": {
-        "total": 15,
-        "stable": 7,
+        "total": 17,
+        "stable": 9,
         "working": 0,
         "unreliable": 8,
         "insufficientData": 0,
-        "qualityEligible": 7,
-        "meanQualityScore": 38.2
-      },
-      "hk": {
-        "total": 14,
-        "stable": 3,
-        "working": 1,
-        "unreliable": 10,
-        "insufficientData": 0,
-        "qualityEligible": 4,
-        "meanQualityScore": 20.4
-      },
-      "cn": {
-        "total": 10,
-        "stable": 0,
-        "working": 0,
-        "unreliable": 10,
-        "insufficientData": 0,
-        "qualityEligible": 0,
-        "meanQualityScore": 4
+        "qualityEligible": 9,
+        "meanQualityScore": 41.4
       },
       "au": {
-        "total": 9,
-        "stable": 2,
+        "total": 11,
+        "stable": 3,
         "working": 0,
-        "unreliable": 7,
+        "unreliable": 8,
         "insufficientData": 0,
-        "qualityEligible": 2,
-        "meanQualityScore": 16.9
+        "qualityEligible": 3,
+        "meanQualityScore": 20.5
+      },
+      "hk": {
+        "total": 11,
+        "stable": 1,
+        "working": 0,
+        "unreliable": 10,
+        "insufficientData": 0,
+        "qualityEligible": 1,
+        "meanQualityScore": 6.8
       },
       "kr": {
-        "total": 9,
-        "stable": 1,
-        "working": 1,
-        "unreliable": 7,
+        "total": 11,
+        "stable": 2,
+        "working": 0,
+        "unreliable": 9,
         "insufficientData": 0,
         "qualityEligible": 2,
-        "meanQualityScore": 17.3
+        "meanQualityScore": 17.4
       },
-      "tw": {
-        "total": 5,
+      "cn": {
+        "total": 9,
         "stable": 0,
         "working": 0,
-        "unreliable": 5,
+        "unreliable": 9,
+        "insufficientData": 0,
+        "qualityEligible": 0,
+        "meanQualityScore": 1.4
+      },
+      "tw": {
+        "total": 6,
+        "stable": 0,
+        "working": 0,
+        "unreliable": 6,
         "insufficientData": 0,
         "qualityEligible": 0,
         "meanQualityScore": 0
@@ -183,7 +192,7 @@
   },
   "sourceAttribution": {
     "available": true,
-    "matchedNodes": 1670,
+    "matchedNodes": 1686,
     "unmatchedNodes": 0,
     "matchRate": 1,
     "sourceCount": 5
@@ -192,32 +201,32 @@
     "7da4ef97f2b829cf": {
       "sourceId": "7da4ef97f2b829cf",
       "sourceHost": "raw.githubusercontent.com",
-      "nodes": 946,
-      "attempts": 7568,
-      "successes": 1111,
-      "failures": 6457,
+      "nodes": 939,
+      "attempts": 7512,
+      "successes": 1122,
+      "failures": 6390,
       "protocols": {
-        "vless": 454,
-        "vmess": 490,
+        "vless": 452,
+        "vmess": 485,
         "trojan": 2
       },
       "regions": {
-        "us": 723,
+        "us": 720,
         "tw": 2,
         "jp": 9,
-        "kr": 5,
+        "kr": 4,
         "uk": 69,
-        "de": 48,
+        "de": 46,
         "ca": 6,
         "au": 7,
         "nl": 34,
         "fr": 31,
-        "cn": 10,
+        "cn": 9,
         "sg": 2
       },
       "failureCounts": {
-        "proxy_unavailable": 6162,
-        "timeout": 295
+        "proxy_unavailable": 6096,
+        "timeout": 294
       },
       "byRegionProtocol": {
         "us|vless": {
@@ -225,28 +234,28 @@
           "protocol": "vless",
           "nodes": 331,
           "attempts": 2648,
-          "successes": 71,
-          "failures": 2577,
+          "successes": 107,
+          "failures": 2541,
           "failureCounts": {
-            "proxy_unavailable": 2526,
-            "timeout": 51
+            "proxy_unavailable": 2478,
+            "timeout": 63
           },
-          "successRate": 0.027,
+          "successRate": 0.04,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
         "us|vmess": {
           "region": "us",
           "protocol": "vmess",
-          "nodes": 391,
-          "attempts": 3128,
-          "successes": 549,
-          "failures": 2579,
+          "nodes": 388,
+          "attempts": 3104,
+          "successes": 506,
+          "failures": 2598,
           "failureCounts": {
-            "proxy_unavailable": 2427,
-            "timeout": 152
+            "timeout": 177,
+            "proxy_unavailable": 2421
           },
-          "successRate": 0.176,
+          "successRate": 0.163,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
@@ -297,28 +306,28 @@
           "protocol": "vless",
           "nodes": 21,
           "attempts": 168,
-          "successes": 0,
-          "failures": 168,
+          "successes": 8,
+          "failures": 160,
           "failureCounts": {
-            "proxy_unavailable": 160,
+            "proxy_unavailable": 152,
             "timeout": 8
           },
-          "successRate": 0,
+          "successRate": 0.048,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
         "de|vless": {
           "region": "de",
           "protocol": "vless",
-          "nodes": 36,
-          "attempts": 288,
-          "successes": 10,
-          "failures": 278,
+          "nodes": 34,
+          "attempts": 272,
+          "successes": 8,
+          "failures": 264,
           "failureCounts": {
-            "proxy_unavailable": 246,
-            "timeout": 32
+            "proxy_unavailable": 248,
+            "timeout": 16
           },
-          "successRate": 0.035,
+          "successRate": 0.029,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
@@ -336,20 +345,6 @@
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
-        "au|vmess": {
-          "region": "au",
-          "protocol": "vmess",
-          "nodes": 6,
-          "attempts": 48,
-          "successes": 0,
-          "failures": 48,
-          "failureCounts": {
-            "proxy_unavailable": 48
-          },
-          "successRate": 0,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
         "au|vless": {
           "region": "au",
           "protocol": "vless",
@@ -359,6 +354,20 @@
           "failures": 8,
           "failureCounts": {
             "proxy_unavailable": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "au|vmess": {
+          "region": "au",
+          "protocol": "vmess",
+          "nodes": 6,
+          "attempts": 48,
+          "successes": 0,
+          "failures": 48,
+          "failureCounts": {
+            "proxy_unavailable": 48
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -387,8 +396,7 @@
           "successes": 0,
           "failures": 208,
           "failureCounts": {
-            "proxy_unavailable": 200,
-            "timeout": 8
+            "proxy_unavailable": 208
           },
           "successRate": 0,
           "evidence": "sufficient_sample",
@@ -427,12 +435,12 @@
           "protocol": "trojan",
           "nodes": 1,
           "attempts": 8,
-          "successes": 0,
-          "failures": 8,
+          "successes": 4,
+          "failures": 4,
           "failureCounts": {
-            "proxy_unavailable": 8
+            "timeout": 4
           },
-          "successRate": 0,
+          "successRate": 0.5,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -455,28 +463,27 @@
           "protocol": "vmess",
           "nodes": 5,
           "attempts": 40,
-          "successes": 5,
-          "failures": 35,
+          "successes": 8,
+          "failures": 32,
           "failureCounts": {
             "proxy_unavailable": 24,
-            "timeout": 11
+            "timeout": 8
           },
-          "successRate": 0.125,
+          "successRate": 0.2,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "kr|vmess": {
           "region": "kr",
           "protocol": "vmess",
-          "nodes": 3,
-          "attempts": 24,
-          "successes": 14,
-          "failures": 10,
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 8,
+          "failures": 8,
           "failureCounts": {
-            "proxy_unavailable": 8,
-            "timeout": 2
+            "proxy_unavailable": 8
           },
-          "successRate": 0.583,
+          "successRate": 0.5,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -485,13 +492,12 @@
           "protocol": "vmess",
           "nodes": 48,
           "attempts": 384,
-          "successes": 344,
-          "failures": 40,
+          "successes": 352,
+          "failures": 32,
           "failureCounts": {
-            "proxy_unavailable": 32,
-            "timeout": 8
+            "proxy_unavailable": 32
           },
-          "successRate": 0.896,
+          "successRate": 0.917,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
@@ -542,28 +548,28 @@
           "protocol": "vmess",
           "nodes": 5,
           "attempts": 40,
-          "successes": 10,
-          "failures": 30,
+          "successes": 16,
+          "failures": 24,
           "failureCounts": {
-            "timeout": 11,
-            "proxy_unavailable": 19
+            "proxy_unavailable": 21,
+            "timeout": 3
           },
-          "successRate": 0.25,
+          "successRate": 0.4,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "cn|vmess": {
           "region": "cn",
           "protocol": "vmess",
-          "nodes": 3,
-          "attempts": 24,
-          "successes": 4,
-          "failures": 20,
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 1,
+          "failures": 15,
           "failureCounts": {
-            "proxy_unavailable": 16,
-            "timeout": 4
+            "proxy_unavailable": 8,
+            "timeout": 7
           },
-          "successRate": 0.167,
+          "successRate": 0.063,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -582,55 +588,55 @@
           "minNodes": 20
         }
       },
-      "successRate": 0.147,
+      "successRate": 0.149,
       "evidence": "sufficient_sample",
       "minNodes": 20
     },
     "e7dfe4de15ae55e5": {
       "sourceId": "e7dfe4de15ae55e5",
       "sourceHost": "raw.githubusercontent.com",
-      "nodes": 408,
-      "attempts": 3264,
-      "successes": 2590,
-      "failures": 674,
+      "nodes": 433,
+      "attempts": 3464,
+      "successes": 2676,
+      "failures": 788,
       "protocols": {
         "http": 206,
-        "vless": 59,
-        "vmess": 1,
-        "trojan": 6,
+        "vless": 72,
+        "vmess": 10,
+        "trojan": 9,
+        "ss": 133,
         "socks5": 2,
-        "ss": 134
+        "hysteria2": 1
       },
       "regions": {
-        "us": 112,
-        "hk": 6,
+        "us": 115,
+        "hk": 3,
         "tw": 2,
-        "sg": 46,
-        "uk": 5,
+        "jp": 27,
+        "sg": 50,
+        "kr": 4,
+        "uk": 16,
         "de": 200,
-        "ca": 1,
         "nl": 11,
-        "fr": 2,
-        "kr": 1,
-        "jp": 22
+        "fr": 5
       },
       "failureCounts": {
-        "timeout": 267,
-        "proxy_unavailable": 407
+        "timeout": 324,
+        "proxy_unavailable": 464
       },
       "byRegionProtocol": {
         "us|http": {
           "region": "us",
           "protocol": "http",
-          "nodes": 81,
-          "attempts": 648,
-          "successes": 597,
-          "failures": 51,
+          "nodes": 82,
+          "attempts": 656,
+          "successes": 608,
+          "failures": 48,
           "failureCounts": {
-            "timeout": 35,
+            "timeout": 32,
             "proxy_unavailable": 16
           },
-          "successRate": 0.921,
+          "successRate": 0.927,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
@@ -639,40 +645,27 @@
           "protocol": "vless",
           "nodes": 7,
           "attempts": 56,
-          "successes": 17,
-          "failures": 39,
+          "successes": 32,
+          "failures": 24,
           "failureCounts": {
-            "proxy_unavailable": 36,
-            "timeout": 3
+            "timeout": 16,
+            "proxy_unavailable": 8
           },
-          "successRate": 0.304,
+          "successRate": 0.571,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "us|vmess": {
           "region": "us",
           "protocol": "vmess",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 8,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "hk|vless": {
-          "region": "hk",
-          "protocol": "vless",
-          "nodes": 3,
-          "attempts": 24,
-          "successes": 0,
+          "nodes": 5,
+          "attempts": 40,
+          "successes": 16,
           "failures": 24,
           "failureCounts": {
-            "timeout": 8,
-            "proxy_unavailable": 16
+            "proxy_unavailable": 24
           },
-          "successRate": 0,
+          "successRate": 0.4,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -681,12 +674,27 @@
           "protocol": "trojan",
           "nodes": 1,
           "attempts": 8,
-          "successes": 7,
-          "failures": 1,
+          "successes": 0,
+          "failures": 8,
           "failureCounts": {
-            "timeout": 1
+            "timeout": 8
           },
-          "successRate": 0.875,
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "hk|vless": {
+          "region": "hk",
+          "protocol": "vless",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 0,
+          "failures": 16,
+          "failureCounts": {
+            "timeout": 8,
+            "proxy_unavailable": 8
+          },
+          "successRate": 0,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -704,69 +712,140 @@
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
+        "jp|vless": {
+          "region": "jp",
+          "protocol": "vless",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 4,
+          "failures": 12,
+          "failureCounts": {
+            "timeout": 12
+          },
+          "successRate": 0.25,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "jp|vmess": {
+          "region": "jp",
+          "protocol": "vmess",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 0,
+          "failures": 16,
+          "failureCounts": {
+            "proxy_unavailable": 16
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
         "sg|http": {
           "region": "sg",
           "protocol": "http",
-          "nodes": 23,
-          "attempts": 184,
-          "successes": 181,
+          "nodes": 24,
+          "attempts": 192,
+          "successes": 192,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
+          "evidence": "sufficient_sample",
+          "minNodes": 20
+        },
+        "sg|vless": {
+          "region": "sg",
+          "protocol": "vless",
+          "nodes": 11,
+          "attempts": 88,
+          "successes": 35,
+          "failures": 53,
+          "failureCounts": {
+            "proxy_unavailable": 39,
+            "timeout": 14
+          },
+          "successRate": 0.398,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "sg|vmess": {
+          "region": "sg",
+          "protocol": "vmess",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 5,
           "failures": 3,
           "failureCounts": {
             "timeout": 3
           },
-          "successRate": 0.984,
-          "evidence": "sufficient_sample",
+          "successRate": 0.625,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "kr|vless": {
+          "region": "kr",
+          "protocol": "vless",
+          "nodes": 4,
+          "attempts": 32,
+          "successes": 12,
+          "failures": 20,
+          "failureCounts": {
+            "proxy_unavailable": 6,
+            "timeout": 14
+          },
+          "successRate": 0.375,
+          "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "uk|vless": {
           "region": "uk",
           "protocol": "vless",
-          "nodes": 4,
-          "attempts": 32,
-          "successes": 0,
-          "failures": 32,
+          "nodes": 14,
+          "attempts": 112,
+          "successes": 8,
+          "failures": 104,
           "failureCounts": {
-            "proxy_unavailable": 32
+            "proxy_unavailable": 104
           },
-          "successRate": 0,
+          "successRate": 0.071,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "de|http": {
           "region": "de",
           "protocol": "http",
-          "nodes": 97,
-          "attempts": 776,
-          "successes": 736,
-          "failures": 40,
+          "nodes": 96,
+          "attempts": 768,
+          "successes": 732,
+          "failures": 36,
           "failureCounts": {
-            "proxy_unavailable": 40
+            "timeout": 13,
+            "proxy_unavailable": 23
           },
-          "successRate": 0.948,
+          "successRate": 0.953,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
         "de|vless": {
           "region": "de",
           "protocol": "vless",
-          "nodes": 25,
-          "attempts": 200,
-          "successes": 32,
-          "failures": 168,
+          "nodes": 23,
+          "attempts": 184,
+          "successes": 52,
+          "failures": 132,
           "failureCounts": {
-            "proxy_unavailable": 115,
-            "timeout": 53
+            "proxy_unavailable": 113,
+            "timeout": 19
           },
-          "successRate": 0.16,
+          "successRate": 0.283,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
-        "ca|http": {
-          "region": "ca",
+        "nl|http": {
+          "region": "nl",
           "protocol": "http",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 8,
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 16,
           "failures": 0,
           "failureCounts": {},
           "successRate": 1,
@@ -776,15 +855,26 @@
         "nl|vless": {
           "region": "nl",
           "protocol": "vless",
-          "nodes": 7,
-          "attempts": 56,
+          "nodes": 8,
+          "attempts": 64,
           "successes": 0,
-          "failures": 56,
+          "failures": 64,
           "failureCounts": {
-            "proxy_unavailable": 55,
-            "timeout": 1
+            "proxy_unavailable": 64
           },
           "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "fr|vmess": {
+          "region": "fr",
+          "protocol": "vmess",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 16,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -802,18 +892,17 @@
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
-        "sg|vless": {
-          "region": "sg",
-          "protocol": "vless",
-          "nodes": 10,
-          "attempts": 80,
-          "successes": 34,
-          "failures": 46,
+        "jp|http": {
+          "region": "jp",
+          "protocol": "http",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 3,
+          "failures": 5,
           "failureCounts": {
-            "timeout": 6,
-            "proxy_unavailable": 40
+            "timeout": 5
           },
-          "successRate": 0.425,
+          "successRate": 0.375,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -822,69 +911,17 @@
           "protocol": "trojan",
           "nodes": 1,
           "attempts": 8,
-          "successes": 0,
-          "failures": 8,
+          "successes": 4,
+          "failures": 4,
           "failureCounts": {
-            "proxy_unavailable": 8
-          },
-          "successRate": 0,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "kr|vless": {
-          "region": "kr",
-          "protocol": "vless",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 2,
-          "failures": 6,
-          "failureCounts": {
-            "timeout": 6
-          },
-          "successRate": 0.25,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "uk|socks5": {
-          "region": "uk",
-          "protocol": "socks5",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 8,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "de|trojan": {
-          "region": "de",
-          "protocol": "trojan",
-          "nodes": 2,
-          "attempts": 16,
-          "successes": 8,
-          "failures": 8,
-          "failureCounts": {
-            "proxy_unavailable": 8
+            "timeout": 4
           },
           "successRate": 0.5,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
-        "nl|http": {
-          "region": "nl",
-          "protocol": "http",
-          "nodes": 3,
-          "attempts": 24,
-          "successes": 24,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "nl|ss": {
-          "region": "nl",
+        "uk|ss": {
+          "region": "uk",
           "protocol": "ss",
           "nodes": 1,
           "attempts": 8,
@@ -893,6 +930,146 @@
           "failureCounts": {},
           "successRate": 1,
           "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "uk|socks5": {
+          "region": "uk",
+          "protocol": "socks5",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "timeout": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "de|trojan": {
+          "region": "de",
+          "protocol": "trojan",
+          "nodes": 5,
+          "attempts": 40,
+          "successes": 0,
+          "failures": 40,
+          "failureCounts": {
+            "timeout": 32,
+            "proxy_unavailable": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "nl|ss": {
+          "region": "nl",
+          "protocol": "ss",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "timeout": 6,
+            "proxy_unavailable": 2
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "fr|http": {
+          "region": "fr",
+          "protocol": "http",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 8,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "us|ss": {
+          "region": "us",
+          "protocol": "ss",
+          "nodes": 20,
+          "attempts": 160,
+          "successes": 152,
+          "failures": 8,
+          "failureCounts": {
+            "timeout": 8
+          },
+          "successRate": 0.95,
+          "evidence": "sufficient_sample",
+          "minNodes": 20
+        },
+        "us|hysteria2": {
+          "region": "us",
+          "protocol": "hysteria2",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 6,
+          "failures": 2,
+          "failureCounts": {
+            "timeout": 2
+          },
+          "successRate": 0.75,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "jp|ss": {
+          "region": "jp",
+          "protocol": "ss",
+          "nodes": 21,
+          "attempts": 168,
+          "successes": 78,
+          "failures": 90,
+          "failureCounts": {
+            "timeout": 89,
+            "proxy_unavailable": 1
+          },
+          "successRate": 0.464,
+          "evidence": "sufficient_sample",
+          "minNodes": 20
+        },
+        "jp|socks5": {
+          "region": "jp",
+          "protocol": "socks5",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "timeout": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "sg|ss": {
+          "region": "sg",
+          "protocol": "ss",
+          "nodes": 13,
+          "attempts": 104,
+          "successes": 104,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "de|ss": {
+          "region": "de",
+          "protocol": "ss",
+          "nodes": 76,
+          "attempts": 608,
+          "successes": 577,
+          "failures": 31,
+          "failureCounts": {
+            "timeout": 23,
+            "proxy_unavailable": 8
+          },
+          "successRate": 0.949,
+          "evidence": "sufficient_sample",
           "minNodes": 20
         },
         "fr|ss": {
@@ -906,162 +1083,55 @@
           "successRate": 1,
           "evidence": "insufficient_sample",
           "minNodes": 20
-        },
-        "us|ss": {
-          "region": "us",
-          "protocol": "ss",
-          "nodes": 23,
-          "attempts": 184,
-          "successes": 173,
-          "failures": 11,
-          "failureCounts": {
-            "timeout": 11
-          },
-          "successRate": 0.94,
-          "evidence": "sufficient_sample",
-          "minNodes": 20
-        },
-        "hk|socks5": {
-          "region": "hk",
-          "protocol": "socks5",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 8,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "hk|ss": {
-          "region": "hk",
-          "protocol": "ss",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 8,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "jp|ss": {
-          "region": "jp",
-          "protocol": "ss",
-          "nodes": 20,
-          "attempts": 160,
-          "successes": 52,
-          "failures": 108,
-          "failureCounts": {
-            "timeout": 107,
-            "proxy_unavailable": 1
-          },
-          "successRate": 0.325,
-          "evidence": "sufficient_sample",
-          "minNodes": 20
-        },
-        "sg|ss": {
-          "region": "sg",
-          "protocol": "ss",
-          "nodes": 12,
-          "attempts": 96,
-          "successes": 96,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "de|ss": {
-          "region": "de",
-          "protocol": "ss",
-          "nodes": 76,
-          "attempts": 608,
-          "successes": 575,
-          "failures": 33,
-          "failureCounts": {
-            "timeout": 25,
-            "proxy_unavailable": 8
-          },
-          "successRate": 0.946,
-          "evidence": "sufficient_sample",
-          "minNodes": 20
-        },
-        "jp|vless": {
-          "region": "jp",
-          "protocol": "vless",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 0,
-          "failures": 8,
-          "failureCounts": {
-            "timeout": 8
-          },
-          "successRate": 0,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "jp|http": {
-          "region": "jp",
-          "protocol": "http",
-          "nodes": 1,
-          "attempts": 8,
-          "successes": 0,
-          "failures": 8,
-          "failureCounts": {
-            "proxy_unavailable": 8
-          },
-          "successRate": 0,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
         }
       },
-      "successRate": 0.794,
+      "successRate": 0.773,
       "evidence": "sufficient_sample",
       "minNodes": 20
     },
     "eaac1449c3030def": {
       "sourceId": "eaac1449c3030def",
       "sourceHost": "raw.githubusercontent.com",
-      "nodes": 270,
-      "attempts": 2160,
-      "successes": 725,
-      "failures": 1435,
+      "nodes": 296,
+      "attempts": 2368,
+      "successes": 760,
+      "failures": 1608,
       "protocols": {
-        "vless": 73,
+        "vless": 83,
         "trojan": 4,
-        "ss": 105,
-        "http": 84,
-        "socks5": 4
+        "ss": 108,
+        "http": 95,
+        "socks5": 6
       },
       "regions": {
-        "us": 57,
+        "us": 63,
         "hk": 8,
-        "jp": 32,
-        "sg": 35,
+        "tw": 2,
+        "jp": 34,
+        "sg": 37,
         "kr": 3,
-        "uk": 21,
-        "de": 39,
-        "ca": 8,
-        "nl": 43,
-        "fr": 21,
-        "tw": 1,
-        "au": 2
+        "uk": 27,
+        "de": 43,
+        "ca": 11,
+        "nl": 41,
+        "fr": 23,
+        "au": 4
       },
       "failureCounts": {
-        "proxy_unavailable": 1292,
-        "timeout": 143
+        "timeout": 240,
+        "proxy_unavailable": 1368
       },
       "byRegionProtocol": {
         "us|vless": {
           "region": "us",
           "protocol": "vless",
-          "nodes": 13,
-          "attempts": 104,
+          "nodes": 18,
+          "attempts": 144,
           "successes": 0,
-          "failures": 104,
+          "failures": 144,
           "failureCounts": {
-            "proxy_unavailable": 104
+            "timeout": 32,
+            "proxy_unavailable": 112
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1075,8 +1145,22 @@
           "successes": 0,
           "failures": 40,
           "failureCounts": {
-            "proxy_unavailable": 33,
-            "timeout": 7
+            "proxy_unavailable": 32,
+            "timeout": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "tw|vless": {
+          "region": "tw",
+          "protocol": "vless",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "proxy_unavailable": 8
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1090,8 +1174,8 @@
           "successes": 0,
           "failures": 64,
           "failureCounts": {
-            "proxy_unavailable": 60,
-            "timeout": 4
+            "timeout": 8,
+            "proxy_unavailable": 56
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1100,12 +1184,12 @@
         "sg|vless": {
           "region": "sg",
           "protocol": "vless",
-          "nodes": 7,
-          "attempts": 56,
+          "nodes": 8,
+          "attempts": 64,
           "successes": 0,
-          "failures": 56,
+          "failures": 64,
           "failureCounts": {
-            "proxy_unavailable": 56
+            "proxy_unavailable": 64
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1128,27 +1212,27 @@
         "uk|vless": {
           "region": "uk",
           "protocol": "vless",
-          "nodes": 8,
-          "attempts": 64,
+          "nodes": 10,
+          "attempts": 80,
           "successes": 8,
-          "failures": 56,
+          "failures": 72,
           "failureCounts": {
             "proxy_unavailable": 48,
-            "timeout": 8
+            "timeout": 24
           },
-          "successRate": 0.125,
+          "successRate": 0.1,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "de|vless": {
           "region": "de",
           "protocol": "vless",
-          "nodes": 12,
-          "attempts": 96,
+          "nodes": 13,
+          "attempts": 104,
           "successes": 0,
-          "failures": 96,
+          "failures": 104,
           "failureCounts": {
-            "proxy_unavailable": 96
+            "proxy_unavailable": 104
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1171,12 +1255,12 @@
         "nl|vless": {
           "region": "nl",
           "protocol": "vless",
-          "nodes": 12,
-          "attempts": 96,
+          "nodes": 11,
+          "attempts": 88,
           "successes": 0,
-          "failures": 96,
+          "failures": 88,
           "failureCounts": {
-            "proxy_unavailable": 96
+            "proxy_unavailable": 88
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1185,13 +1269,12 @@
         "fr|vless": {
           "region": "fr",
           "protocol": "vless",
-          "nodes": 4,
-          "attempts": 32,
+          "nodes": 5,
+          "attempts": 40,
           "successes": 0,
-          "failures": 32,
+          "failures": 40,
           "failureCounts": {
-            "proxy_unavailable": 31,
-            "timeout": 1
+            "proxy_unavailable": 40
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1230,12 +1313,12 @@
           "protocol": "trojan",
           "nodes": 1,
           "attempts": 8,
-          "successes": 0,
-          "failures": 8,
+          "successes": 4,
+          "failures": 4,
           "failureCounts": {
-            "proxy_unavailable": 8
+            "timeout": 4
           },
-          "successRate": 0,
+          "successRate": 0.5,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -1256,12 +1339,14 @@
         "us|ss": {
           "region": "us",
           "protocol": "ss",
-          "nodes": 9,
-          "attempts": 72,
-          "successes": 72,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
+          "nodes": 7,
+          "attempts": 56,
+          "successes": 55,
+          "failures": 1,
+          "failureCounts": {
+            "timeout": 1
+          },
+          "successRate": 0.982,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -1282,12 +1367,12 @@
           "protocol": "ss",
           "nodes": 21,
           "attempts": 168,
-          "successes": 64,
-          "failures": 104,
+          "successes": 61,
+          "failures": 107,
           "failureCounts": {
-            "timeout": 104
+            "timeout": 107
           },
-          "successRate": 0.381,
+          "successRate": 0.363,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
@@ -1306,42 +1391,40 @@
         "uk|ss": {
           "region": "uk",
           "protocol": "ss",
-          "nodes": 13,
-          "attempts": 104,
-          "successes": 103,
-          "failures": 1,
-          "failureCounts": {
-            "timeout": 1
-          },
-          "successRate": 0.99,
+          "nodes": 15,
+          "attempts": 120,
+          "successes": 120,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "de|ss": {
           "region": "de",
           "protocol": "ss",
-          "nodes": 16,
-          "attempts": 128,
-          "successes": 120,
-          "failures": 8,
+          "nodes": 18,
+          "attempts": 144,
+          "successes": 140,
+          "failures": 4,
           "failureCounts": {
-            "proxy_unavailable": 8
+            "timeout": 4
           },
-          "successRate": 0.938,
+          "successRate": 0.972,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "ca|ss": {
           "region": "ca",
           "protocol": "ss",
-          "nodes": 7,
-          "attempts": 56,
-          "successes": 52,
-          "failures": 4,
+          "nodes": 10,
+          "attempts": 80,
+          "successes": 73,
+          "failures": 7,
           "failureCounts": {
-            "timeout": 4
+            "timeout": 7
           },
-          "successRate": 0.929,
+          "successRate": 0.912,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
@@ -1360,45 +1443,58 @@
         "nl|ss": {
           "region": "nl",
           "protocol": "ss",
-          "nodes": 18,
-          "attempts": 144,
-          "successes": 131,
-          "failures": 13,
+          "nodes": 15,
+          "attempts": 120,
+          "successes": 112,
+          "failures": 8,
           "failureCounts": {
-            "proxy_unavailable": 5,
-            "timeout": 8
+            "proxy_unavailable": 8
           },
-          "successRate": 0.91,
+          "successRate": 0.933,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "fr|ss": {
           "region": "fr",
           "protocol": "ss",
-          "nodes": 14,
-          "attempts": 112,
-          "successes": 111,
-          "failures": 1,
+          "nodes": 15,
+          "attempts": 120,
+          "successes": 115,
+          "failures": 5,
           "failureCounts": {
-            "timeout": 1
+            "timeout": 4,
+            "proxy_unavailable": 1
           },
-          "successRate": 0.991,
+          "successRate": 0.958,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "us|http": {
           "region": "us",
           "protocol": "http",
-          "nodes": 35,
-          "attempts": 280,
+          "nodes": 37,
+          "attempts": 296,
           "successes": 0,
-          "failures": 280,
+          "failures": 296,
           "failureCounts": {
-            "proxy_unavailable": 275,
-            "timeout": 5
+            "proxy_unavailable": 296
           },
           "successRate": 0,
           "evidence": "sufficient_sample",
+          "minNodes": 20
+        },
+        "us|socks5": {
+          "region": "us",
+          "protocol": "socks5",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "timeout": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "hk|socks5": {
@@ -1415,15 +1511,30 @@
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
+        "jp|http": {
+          "region": "jp",
+          "protocol": "http",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 0,
+          "failures": 8,
+          "failureCounts": {
+            "proxy_unavailable": 8
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
         "jp|socks5": {
           "region": "jp",
           "protocol": "socks5",
-          "nodes": 3,
-          "attempts": 24,
+          "nodes": 4,
+          "attempts": 32,
           "successes": 0,
-          "failures": 24,
+          "failures": 32,
           "failureCounts": {
-            "proxy_unavailable": 24
+            "proxy_unavailable": 3,
+            "timeout": 29
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1432,40 +1543,69 @@
         "sg|http": {
           "region": "sg",
           "protocol": "http",
-          "nodes": 23,
-          "attempts": 184,
+          "nodes": 24,
+          "attempts": 192,
           "successes": 0,
-          "failures": 184,
+          "failures": 192,
           "failureCounts": {
-            "proxy_unavailable": 184
+            "proxy_unavailable": 192
           },
           "successRate": 0,
           "evidence": "sufficient_sample",
           "minNodes": 20
         },
+        "uk|http": {
+          "region": "uk",
+          "protocol": "http",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 0,
+          "failures": 16,
+          "failureCounts": {
+            "proxy_unavailable": 16
+          },
+          "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
         "de|http": {
           "region": "de",
           "protocol": "http",
-          "nodes": 11,
-          "attempts": 88,
+          "nodes": 12,
+          "attempts": 96,
           "successes": 0,
-          "failures": 88,
+          "failures": 96,
           "failureCounts": {
-            "proxy_unavailable": 88
+            "proxy_unavailable": 92,
+            "timeout": 4
           },
           "successRate": 0,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "au|http": {
+          "region": "au",
+          "protocol": "http",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 8,
+          "failures": 8,
+          "failureCounts": {
+            "proxy_unavailable": 8
+          },
+          "successRate": 0.5,
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
         "nl|http": {
           "region": "nl",
           "protocol": "http",
-          "nodes": 13,
-          "attempts": 104,
+          "nodes": 15,
+          "attempts": 120,
           "successes": 0,
-          "failures": 104,
+          "failures": 120,
           "failureCounts": {
-            "proxy_unavailable": 104
+            "proxy_unavailable": 120
           },
           "successRate": 0,
           "evidence": "insufficient_sample",
@@ -1486,60 +1626,46 @@
           "minNodes": 20
         }
       },
-      "successRate": 0.336,
+      "successRate": 0.321,
       "evidence": "sufficient_sample",
       "minNodes": 20
     },
     "9d1fe7d61668848e": {
       "sourceId": "9d1fe7d61668848e",
       "sourceHost": "raw.githubusercontent.com",
-      "nodes": 45,
-      "attempts": 360,
-      "successes": 344,
-      "failures": 16,
+      "nodes": 17,
+      "attempts": 136,
+      "successes": 128,
+      "failures": 8,
       "protocols": {
-        "http": 43,
-        "vless": 2
+        "vless": 4,
+        "http": 13
       },
       "regions": {
-        "us": 12,
-        "sg": 4,
+        "us": 3,
         "uk": 1,
-        "de": 8,
-        "nl": 18,
-        "fr": 2
+        "de": 6,
+        "nl": 7
       },
       "failureCounts": {
-        "proxy_unavailable": 16
+        "proxy_unavailable": 8
       },
       "byRegionProtocol": {
+        "us|vless": {
+          "region": "us",
+          "protocol": "vless",
+          "nodes": 2,
+          "attempts": 16,
+          "successes": 16,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
         "us|http": {
           "region": "us",
           "protocol": "http",
-          "nodes": 12,
-          "attempts": 96,
-          "successes": 96,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "sg|http": {
-          "region": "sg",
-          "protocol": "http",
-          "nodes": 4,
-          "attempts": 32,
-          "successes": 32,
-          "failures": 0,
-          "failureCounts": {},
-          "successRate": 1,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "uk|vless": {
-          "region": "uk",
-          "protocol": "vless",
           "nodes": 1,
           "attempts": 8,
           "successes": 8,
@@ -1549,8 +1675,8 @@
           "evidence": "insufficient_sample",
           "minNodes": 20
         },
-        "de|vless": {
-          "region": "de",
+        "uk|vless": {
+          "region": "uk",
           "protocol": "vless",
           "nodes": 1,
           "attempts": 8,
@@ -1566,9 +1692,21 @@
         "de|http": {
           "region": "de",
           "protocol": "http",
-          "nodes": 7,
-          "attempts": 56,
-          "successes": 56,
+          "nodes": 5,
+          "attempts": 40,
+          "successes": 40,
+          "failures": 0,
+          "failureCounts": {},
+          "successRate": 1,
+          "evidence": "insufficient_sample",
+          "minNodes": 20
+        },
+        "de|vless": {
+          "region": "de",
+          "protocol": "vless",
+          "nodes": 1,
+          "attempts": 8,
+          "successes": 8,
           "failures": 0,
           "failureCounts": {},
           "successRate": 1,
@@ -1578,23 +1716,9 @@
         "nl|http": {
           "region": "nl",
           "protocol": "http",
-          "nodes": 18,
-          "attempts": 144,
-          "successes": 136,
-          "failures": 8,
-          "failureCounts": {
-            "proxy_unavailable": 8
-          },
-          "successRate": 0.944,
-          "evidence": "insufficient_sample",
-          "minNodes": 20
-        },
-        "fr|http": {
-          "region": "fr",
-          "protocol": "http",
-          "nodes": 2,
-          "attempts": 16,
-          "successes": 16,
+          "nodes": 7,
+          "attempts": 56,
+          "successes": 56,
           "failures": 0,
           "failureCounts": {},
           "successRate": 1,
@@ -1602,8 +1726,8 @@
           "minNodes": 20
         }
       },
-      "successRate": 0.956,
-      "evidence": "sufficient_sample",
+      "successRate": 0.941,
+      "evidence": "insufficient_sample",
       "minNodes": 20
     },
     "622de848e2027334": {
@@ -1646,113 +1770,124 @@
   "targetHealth": [
     {
       "target": "https://www.gstatic.com/generate_204",
-      "attempts": 6680,
-      "successes": 2372,
-      "failures": 4308,
-      "successRate": 0.355,
-      "failureRate": 0.645,
+      "attempts": 6744,
+      "successes": 2345,
+      "failures": 4399,
+      "successRate": 0.348,
+      "failureRate": 0.652,
       "failureCounts": {
-        "proxy_unavailable": 3942,
-        "timeout": 366
+        "proxy_unavailable": 3970,
+        "timeout": 429
       },
       "status": "observed"
     },
     {
       "target": "https://cp.cloudflare.com/generate_204",
-      "attempts": 6680,
-      "successes": 2398,
-      "failures": 4282,
-      "successRate": 0.359,
-      "failureRate": 0.641,
+      "attempts": 6744,
+      "successes": 2341,
+      "failures": 4403,
+      "successRate": 0.347,
+      "failureRate": 0.653,
       "failureCounts": {
-        "proxy_unavailable": 3943,
-        "timeout": 339
+        "proxy_unavailable": 3974,
+        "timeout": 429
       },
       "status": "observed"
     }
   ],
   "failureByProtocol": {
     "vless": {
-      "nodes": 589,
-      "attempts": 4712,
-      "successes": 182,
-      "failures": 4530,
+      "nodes": 612,
+      "attempts": 4896,
+      "successes": 298,
+      "failures": 4598,
       "failureCounts": {
-        "proxy_unavailable": 4318,
-        "timeout": 212
+        "proxy_unavailable": 4348,
+        "timeout": 250
       },
-      "successRate": 0.039
+      "successRate": 0.061
     },
     "http": {
-      "nodes": 333,
-      "attempts": 2664,
-      "successes": 1890,
-      "failures": 774,
+      "nodes": 314,
+      "attempts": 2512,
+      "successes": 1679,
+      "failures": 833,
       "failureCounts": {
-        "timeout": 43,
-        "proxy_unavailable": 731
+        "timeout": 54,
+        "proxy_unavailable": 779
       },
-      "successRate": 0.709
+      "successRate": 0.668
     },
     "vmess": {
-      "nodes": 491,
-      "attempts": 3928,
-      "successes": 1038,
-      "failures": 2890,
+      "nodes": 495,
+      "attempts": 3960,
+      "successes": 1032,
+      "failures": 2928,
       "failureCounts": {
-        "proxy_unavailable": 2702,
-        "timeout": 188
+        "timeout": 198,
+        "proxy_unavailable": 2730
       },
-      "successRate": 0.264
+      "successRate": 0.261
     },
     "trojan": {
-      "nodes": 12,
-      "attempts": 96,
-      "successes": 15,
-      "failures": 81,
+      "nodes": 15,
+      "attempts": 120,
+      "successes": 12,
+      "failures": 108,
       "failureCounts": {
-        "timeout": 1,
-        "proxy_unavailable": 80
+        "timeout": 52,
+        "proxy_unavailable": 56
       },
-      "successRate": 0.156
-    },
-    "socks5": {
-      "nodes": 6,
-      "attempts": 48,
-      "successes": 16,
-      "failures": 32,
-      "failureCounts": {
-        "proxy_unavailable": 32
-      },
-      "successRate": 0.333
+      "successRate": 0.1
     },
     "ss": {
-      "nodes": 239,
-      "attempts": 1912,
-      "successes": 1629,
-      "failures": 283,
+      "nodes": 241,
+      "attempts": 1928,
+      "successes": 1659,
+      "failures": 269,
       "failureCounts": {
-        "timeout": 261,
-        "proxy_unavailable": 22
+        "timeout": 249,
+        "proxy_unavailable": 20
       },
-      "successRate": 0.852
+      "successRate": 0.86
+    },
+    "socks5": {
+      "nodes": 8,
+      "attempts": 64,
+      "successes": 0,
+      "failures": 64,
+      "failureCounts": {
+        "timeout": 53,
+        "proxy_unavailable": 11
+      },
+      "successRate": 0
+    },
+    "hysteria2": {
+      "nodes": 1,
+      "attempts": 8,
+      "successes": 6,
+      "failures": 2,
+      "failureCounts": {
+        "timeout": 2
+      },
+      "successRate": 0.75
     }
   },
   "failureByRegionProtocol": {
     "us|vmess": {
       "region": "us",
       "protocol": "vmess",
-      "nodes": 392,
-      "attempts": 3136,
-      "successes": 557,
-      "failures": 2579,
-      "successRate": 0.178,
+      "nodes": 393,
+      "attempts": 3144,
+      "successes": 522,
+      "failures": 2622,
+      "successRate": 0.166,
       "failureCounts": {
-        "proxy_unavailable": 2427,
-        "timeout": 152
+        "timeout": 177,
+        "proxy_unavailable": 2445
       },
       "regionSources": {
-        "node_name": 392
+        "node_name": 393
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1760,17 +1895,17 @@
     "us|vless": {
       "region": "us",
       "protocol": "vless",
-      "nodes": 351,
-      "attempts": 2808,
-      "successes": 88,
-      "failures": 2720,
-      "successRate": 0.031,
+      "nodes": 358,
+      "attempts": 2864,
+      "successes": 155,
+      "failures": 2709,
+      "successRate": 0.054,
       "failureCounts": {
-        "proxy_unavailable": 2666,
-        "timeout": 54
+        "proxy_unavailable": 2598,
+        "timeout": 111
       },
       "regionSources": {
-        "node_name": 351
+        "node_name": 358
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1778,17 +1913,17 @@
     "us|http": {
       "region": "us",
       "protocol": "http",
-      "nodes": 128,
-      "attempts": 1024,
-      "successes": 693,
-      "failures": 331,
-      "successRate": 0.677,
+      "nodes": 120,
+      "attempts": 960,
+      "successes": 616,
+      "failures": 344,
+      "successRate": 0.642,
       "failureCounts": {
-        "timeout": 40,
-        "proxy_unavailable": 291
+        "timeout": 32,
+        "proxy_unavailable": 312
       },
       "regionSources": {
-        "node_name": 128
+        "node_name": 120
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1796,16 +1931,17 @@
     "de|http": {
       "region": "de",
       "protocol": "http",
-      "nodes": 115,
-      "attempts": 920,
-      "successes": 792,
-      "failures": 128,
-      "successRate": 0.861,
+      "nodes": 113,
+      "attempts": 904,
+      "successes": 772,
+      "failures": 132,
+      "successRate": 0.854,
       "failureCounts": {
-        "proxy_unavailable": 128
+        "timeout": 17,
+        "proxy_unavailable": 115
       },
       "regionSources": {
-        "node_name": 115
+        "node_name": 113
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1813,17 +1949,17 @@
     "de|ss": {
       "region": "de",
       "protocol": "ss",
-      "nodes": 92,
-      "attempts": 736,
-      "successes": 695,
-      "failures": 41,
-      "successRate": 0.944,
+      "nodes": 94,
+      "attempts": 752,
+      "successes": 717,
+      "failures": 35,
+      "successRate": 0.953,
       "failureCounts": {
-        "timeout": 25,
-        "proxy_unavailable": 16
+        "timeout": 27,
+        "proxy_unavailable": 8
       },
       "regionSources": {
-        "node_name": 92
+        "node_name": 94
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1831,17 +1967,17 @@
     "de|vless": {
       "region": "de",
       "protocol": "vless",
-      "nodes": 74,
-      "attempts": 592,
-      "successes": 42,
-      "failures": 550,
-      "successRate": 0.071,
+      "nodes": 71,
+      "attempts": 568,
+      "successes": 68,
+      "failures": 500,
+      "successRate": 0.12,
       "failureCounts": {
         "proxy_unavailable": 465,
-        "timeout": 85
+        "timeout": 35
       },
       "regionSources": {
-        "node_name": 74
+        "node_name": 71
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1849,17 +1985,16 @@
     "sg|http": {
       "region": "sg",
       "protocol": "http",
-      "nodes": 50,
-      "attempts": 400,
-      "successes": 213,
-      "failures": 187,
-      "successRate": 0.532,
+      "nodes": 48,
+      "attempts": 384,
+      "successes": 192,
+      "failures": 192,
+      "successRate": 0.5,
       "failureCounts": {
-        "timeout": 3,
-        "proxy_unavailable": 184
+        "proxy_unavailable": 192
       },
       "regionSources": {
-        "node_name": 50
+        "node_name": 48
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1869,15 +2004,32 @@
       "protocol": "vmess",
       "nodes": 48,
       "attempts": 384,
-      "successes": 344,
-      "failures": 40,
-      "successRate": 0.896,
+      "successes": 352,
+      "failures": 32,
+      "successRate": 0.917,
       "failureCounts": {
-        "proxy_unavailable": 32,
-        "timeout": 8
+        "proxy_unavailable": 32
       },
       "regionSources": {
         "node_name": 48
+      },
+      "evidence": "sufficient_sample",
+      "minNodes": 20
+    },
+    "uk|vless": {
+      "region": "uk",
+      "protocol": "vless",
+      "nodes": 46,
+      "attempts": 368,
+      "successes": 24,
+      "failures": 344,
+      "successRate": 0.065,
+      "failureCounts": {
+        "proxy_unavailable": 312,
+        "timeout": 32
+      },
+      "regionSources": {
+        "node_name": 46
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1891,8 +2043,8 @@
       "failures": 344,
       "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 335,
-        "timeout": 9
+        "proxy_unavailable": 336,
+        "timeout": 8
       },
       "regionSources": {
         "node_name": 43
@@ -1903,69 +2055,17 @@
     "jp|ss": {
       "region": "jp",
       "protocol": "ss",
-      "nodes": 41,
-      "attempts": 328,
-      "successes": 116,
-      "failures": 212,
-      "successRate": 0.354,
+      "nodes": 42,
+      "attempts": 336,
+      "successes": 139,
+      "failures": 197,
+      "successRate": 0.414,
       "failureCounts": {
-        "timeout": 211,
+        "timeout": 196,
         "proxy_unavailable": 1
       },
       "regionSources": {
-        "node_name": 41
-      },
-      "evidence": "sufficient_sample",
-      "minNodes": 20
-    },
-    "nl|http": {
-      "region": "nl",
-      "protocol": "http",
-      "nodes": 34,
-      "attempts": 272,
-      "successes": 160,
-      "failures": 112,
-      "successRate": 0.588,
-      "failureCounts": {
-        "proxy_unavailable": 112
-      },
-      "regionSources": {
-        "node_name": 34
-      },
-      "evidence": "sufficient_sample",
-      "minNodes": 20
-    },
-    "uk|vless": {
-      "region": "uk",
-      "protocol": "vless",
-      "nodes": 34,
-      "attempts": 272,
-      "successes": 16,
-      "failures": 256,
-      "successRate": 0.059,
-      "failureCounts": {
-        "proxy_unavailable": 240,
-        "timeout": 16
-      },
-      "regionSources": {
-        "node_name": 34
-      },
-      "evidence": "sufficient_sample",
-      "minNodes": 20
-    },
-    "us|ss": {
-      "region": "us",
-      "protocol": "ss",
-      "nodes": 32,
-      "attempts": 256,
-      "successes": 245,
-      "failures": 11,
-      "successRate": 0.957,
-      "failureCounts": {
-        "timeout": 11
-      },
-      "regionSources": {
-        "node_name": 32
+        "node_name": 42
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
@@ -1973,32 +2073,65 @@
     "fr|vless": {
       "region": "fr",
       "protocol": "vless",
-      "nodes": 31,
-      "attempts": 248,
+      "nodes": 32,
+      "attempts": 256,
       "successes": 0,
-      "failures": 248,
+      "failures": 256,
       "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 239,
-        "timeout": 9
+        "proxy_unavailable": 256
       },
       "regionSources": {
-        "node_name": 31
+        "node_name": 32
       },
       "evidence": "sufficient_sample",
       "minNodes": 20
     },
-    "nl|ss": {
-      "region": "nl",
+    "us|ss": {
+      "region": "us",
       "protocol": "ss",
+      "nodes": 27,
+      "attempts": 216,
+      "successes": 207,
+      "failures": 9,
+      "successRate": 0.958,
+      "failureCounts": {
+        "timeout": 9
+      },
+      "regionSources": {
+        "node_name": 27
+      },
+      "evidence": "sufficient_sample",
+      "minNodes": 20
+    },
+    "nl|http": {
+      "region": "nl",
+      "protocol": "http",
+      "nodes": 24,
+      "attempts": 192,
+      "successes": 72,
+      "failures": 120,
+      "successRate": 0.375,
+      "failureCounts": {
+        "proxy_unavailable": 120
+      },
+      "regionSources": {
+        "node_name": 24
+      },
+      "evidence": "sufficient_sample",
+      "minNodes": 20
+    },
+    "sg|vless": {
+      "region": "sg",
+      "protocol": "vless",
       "nodes": 19,
       "attempts": 152,
-      "successes": 139,
-      "failures": 13,
-      "successRate": 0.914,
+      "successes": 35,
+      "failures": 117,
+      "successRate": 0.23,
       "failureCounts": {
-        "proxy_unavailable": 5,
-        "timeout": 8
+        "proxy_unavailable": 103,
+        "timeout": 14
       },
       "regionSources": {
         "node_name": 19
@@ -2006,26 +2139,59 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "sg|vless": {
+    "sg|ss": {
       "region": "sg",
-      "protocol": "vless",
+      "protocol": "ss",
       "nodes": 17,
       "attempts": 136,
-      "successes": 34,
-      "failures": 102,
-      "successRate": 0.25,
-      "failureCounts": {
-        "timeout": 6,
-        "proxy_unavailable": 96
-      },
+      "successes": 136,
+      "failures": 0,
+      "successRate": 1,
+      "failureCounts": {},
       "regionSources": {
         "node_name": 17
       },
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "sg|ss": {
-      "region": "sg",
+    "fr|ss": {
+      "region": "fr",
+      "protocol": "ss",
+      "nodes": 16,
+      "attempts": 128,
+      "successes": 123,
+      "failures": 5,
+      "successRate": 0.961,
+      "failureCounts": {
+        "timeout": 4,
+        "proxy_unavailable": 1
+      },
+      "regionSources": {
+        "node_name": 16
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "nl|ss": {
+      "region": "nl",
+      "protocol": "ss",
+      "nodes": 16,
+      "attempts": 128,
+      "successes": 112,
+      "failures": 16,
+      "successRate": 0.875,
+      "failureCounts": {
+        "timeout": 6,
+        "proxy_unavailable": 10
+      },
+      "regionSources": {
+        "node_name": 16
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "uk|ss": {
+      "region": "uk",
       "protocol": "ss",
       "nodes": 16,
       "attempts": 128,
@@ -2039,54 +2205,20 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "fr|ss": {
-      "region": "fr",
-      "protocol": "ss",
-      "nodes": 15,
-      "attempts": 120,
-      "successes": 119,
-      "failures": 1,
-      "successRate": 0.992,
-      "failureCounts": {
-        "timeout": 1
-      },
-      "regionSources": {
-        "node_name": 15
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
     "jp|vless": {
       "region": "jp",
       "protocol": "vless",
-      "nodes": 13,
-      "attempts": 104,
-      "successes": 0,
-      "failures": 104,
-      "successRate": 0,
+      "nodes": 14,
+      "attempts": 112,
+      "successes": 4,
+      "failures": 108,
+      "successRate": 0.036,
       "failureCounts": {
-        "proxy_unavailable": 92,
-        "timeout": 12
+        "timeout": 20,
+        "proxy_unavailable": 88
       },
       "regionSources": {
-        "node_name": 13
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "uk|ss": {
-      "region": "uk",
-      "protocol": "ss",
-      "nodes": 13,
-      "attempts": 104,
-      "successes": 103,
-      "failures": 1,
-      "successRate": 0.99,
-      "failureCounts": {
-        "timeout": 1
-      },
-      "regionSources": {
-        "node_name": 13
+        "node_name": 14
       },
       "evidence": "insufficient_sample",
       "minNodes": 20
@@ -2125,34 +2257,88 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "hk|vless": {
-      "region": "hk",
-      "protocol": "vless",
-      "nodes": 8,
-      "attempts": 64,
-      "successes": 0,
-      "failures": 64,
-      "successRate": 0,
+    "ca|ss": {
+      "region": "ca",
+      "protocol": "ss",
+      "nodes": 10,
+      "attempts": 80,
+      "successes": 73,
+      "failures": 7,
+      "successRate": 0.912,
       "failureCounts": {
-        "timeout": 15,
-        "proxy_unavailable": 49
+        "timeout": 7
       },
       "regionSources": {
-        "node_name": 8
+        "node_name": 10
       },
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "ca|ss": {
-      "region": "ca",
-      "protocol": "ss",
+    "kr|vless": {
+      "region": "kr",
+      "protocol": "vless",
+      "nodes": 9,
+      "attempts": 72,
+      "successes": 12,
+      "failures": 60,
+      "successRate": 0.167,
+      "failureCounts": {
+        "proxy_unavailable": 46,
+        "timeout": 14
+      },
+      "regionSources": {
+        "node_name": 9
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "fr|vmess": {
+      "region": "fr",
+      "protocol": "vmess",
       "nodes": 7,
       "attempts": 56,
-      "successes": 52,
-      "failures": 4,
-      "successRate": 0.929,
+      "successes": 32,
+      "failures": 24,
+      "successRate": 0.571,
       "failureCounts": {
-        "timeout": 4
+        "proxy_unavailable": 21,
+        "timeout": 3
+      },
+      "regionSources": {
+        "node_name": 7
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "hk|vless": {
+      "region": "hk",
+      "protocol": "vless",
+      "nodes": 7,
+      "attempts": 56,
+      "successes": 0,
+      "failures": 56,
+      "successRate": 0,
+      "failureCounts": {
+        "timeout": 16,
+        "proxy_unavailable": 40
+      },
+      "regionSources": {
+        "node_name": 7
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "jp|vmess": {
+      "region": "jp",
+      "protocol": "vmess",
+      "nodes": 7,
+      "attempts": 56,
+      "successes": 8,
+      "failures": 48,
+      "successRate": 0.143,
+      "failureCounts": {
+        "proxy_unavailable": 40,
+        "timeout": 8
       },
       "regionSources": {
         "node_name": 7
@@ -2194,35 +2380,17 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "kr|vless": {
-      "region": "kr",
-      "protocol": "vless",
-      "nodes": 6,
-      "attempts": 48,
-      "successes": 2,
-      "failures": 46,
-      "successRate": 0.042,
-      "failureCounts": {
-        "proxy_unavailable": 40,
-        "timeout": 6
-      },
-      "regionSources": {
-        "node_name": 6
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "fr|vmess": {
-      "region": "fr",
-      "protocol": "vmess",
+    "de|trojan": {
+      "region": "de",
+      "protocol": "trojan",
       "nodes": 5,
       "attempts": 40,
-      "successes": 10,
-      "failures": 30,
-      "successRate": 0.25,
+      "successes": 0,
+      "failures": 40,
+      "successRate": 0,
       "failureCounts": {
-        "timeout": 11,
-        "proxy_unavailable": 19
+        "timeout": 32,
+        "proxy_unavailable": 8
       },
       "regionSources": {
         "node_name": 5
@@ -2230,17 +2398,17 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "jp|vmess": {
+    "jp|socks5": {
       "region": "jp",
-      "protocol": "vmess",
+      "protocol": "socks5",
       "nodes": 5,
       "attempts": 40,
-      "successes": 5,
-      "failures": 35,
-      "successRate": 0.125,
+      "successes": 0,
+      "failures": 40,
+      "successRate": 0,
       "failureCounts": {
-        "proxy_unavailable": 24,
-        "timeout": 11
+        "timeout": 37,
+        "proxy_unavailable": 3
       },
       "regionSources": {
         "node_name": 5
@@ -2265,23 +2433,6 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "fr|http": {
-      "region": "fr",
-      "protocol": "http",
-      "nodes": 4,
-      "attempts": 32,
-      "successes": 24,
-      "failures": 8,
-      "successRate": 0.75,
-      "failureCounts": {
-        "proxy_unavailable": 8
-      },
-      "regionSources": {
-        "node_name": 4
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
     "ca|vmess": {
       "region": "ca",
       "protocol": "vmess",
@@ -2299,17 +2450,16 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "cn|vmess": {
-      "region": "cn",
-      "protocol": "vmess",
+    "fr|http": {
+      "region": "fr",
+      "protocol": "http",
       "nodes": 3,
       "attempts": 24,
-      "successes": 4,
-      "failures": 20,
-      "successRate": 0.167,
+      "successes": 16,
+      "failures": 8,
+      "successRate": 0.667,
       "failureCounts": {
-        "proxy_unavailable": 16,
-        "timeout": 4
+        "proxy_unavailable": 8
       },
       "regionSources": {
         "node_name": 3
@@ -2317,34 +2467,17 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "jp|socks5": {
-      "region": "jp",
-      "protocol": "socks5",
-      "nodes": 3,
-      "attempts": 24,
-      "successes": 0,
-      "failures": 24,
-      "successRate": 0,
-      "failureCounts": {
-        "proxy_unavailable": 24
-      },
-      "regionSources": {
-        "node_name": 3
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "kr|vmess": {
-      "region": "kr",
+    "sg|vmess": {
+      "region": "sg",
       "protocol": "vmess",
       "nodes": 3,
       "attempts": 24,
-      "successes": 14,
-      "failures": 10,
-      "successRate": 0.583,
+      "successes": 5,
+      "failures": 19,
+      "successRate": 0.208,
       "failureCounts": {
-        "proxy_unavailable": 8,
-        "timeout": 2
+        "timeout": 3,
+        "proxy_unavailable": 16
       },
       "regionSources": {
         "node_name": 3
@@ -2369,6 +2502,23 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
+    "au|http": {
+      "region": "au",
+      "protocol": "http",
+      "nodes": 2,
+      "attempts": 16,
+      "successes": 8,
+      "failures": 8,
+      "successRate": 0.5,
+      "failureCounts": {
+        "proxy_unavailable": 8
+      },
+      "regionSources": {
+        "node_name": 2
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
     "au|ss": {
       "region": "au",
       "protocol": "ss",
@@ -2384,49 +2534,18 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "de|trojan": {
-      "region": "de",
-      "protocol": "trojan",
+    "cn|vmess": {
+      "region": "cn",
+      "protocol": "vmess",
       "nodes": 2,
       "attempts": 16,
-      "successes": 8,
-      "failures": 8,
-      "successRate": 0.5,
+      "successes": 1,
+      "failures": 15,
+      "successRate": 0.063,
       "failureCounts": {
-        "proxy_unavailable": 8
+        "proxy_unavailable": 8,
+        "timeout": 7
       },
-      "regionSources": {
-        "node_name": 2
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "hk|socks5": {
-      "region": "hk",
-      "protocol": "socks5",
-      "nodes": 2,
-      "attempts": 16,
-      "successes": 8,
-      "failures": 8,
-      "successRate": 0.5,
-      "failureCounts": {
-        "proxy_unavailable": 8
-      },
-      "regionSources": {
-        "node_name": 2
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "hk|ss": {
-      "region": "hk",
-      "protocol": "ss",
-      "nodes": 2,
-      "attempts": 16,
-      "successes": 16,
-      "failures": 0,
-      "successRate": 1,
-      "failureCounts": {},
       "regionSources": {
         "node_name": 2
       },
@@ -2438,11 +2557,46 @@
       "protocol": "trojan",
       "nodes": 2,
       "attempts": 16,
-      "successes": 7,
-      "failures": 9,
-      "successRate": 0.438,
+      "successes": 0,
+      "failures": 16,
+      "successRate": 0,
       "failureCounts": {
-        "timeout": 1,
+        "timeout": 8,
+        "proxy_unavailable": 8
+      },
+      "regionSources": {
+        "node_name": 2
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "jp|http": {
+      "region": "jp",
+      "protocol": "http",
+      "nodes": 2,
+      "attempts": 16,
+      "successes": 3,
+      "failures": 13,
+      "successRate": 0.188,
+      "failureCounts": {
+        "timeout": 5,
+        "proxy_unavailable": 8
+      },
+      "regionSources": {
+        "node_name": 2
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "kr|vmess": {
+      "region": "kr",
+      "protocol": "vmess",
+      "nodes": 2,
+      "attempts": 16,
+      "successes": 8,
+      "failures": 8,
+      "successRate": 0.5,
+      "failureCounts": {
         "proxy_unavailable": 8
       },
       "regionSources": {
@@ -2454,6 +2608,23 @@
     "sg|trojan": {
       "region": "sg",
       "protocol": "trojan",
+      "nodes": 2,
+      "attempts": 16,
+      "successes": 8,
+      "failures": 8,
+      "successRate": 0.5,
+      "failureCounts": {
+        "timeout": 8
+      },
+      "regionSources": {
+        "node_name": 2
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "tw|vless": {
+      "region": "tw",
+      "protocol": "vless",
       "nodes": 2,
       "attempts": 16,
       "successes": 0,
@@ -2468,9 +2639,9 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "sg|vmess": {
-      "region": "sg",
-      "protocol": "vmess",
+    "uk|http": {
+      "region": "uk",
+      "protocol": "http",
       "nodes": 2,
       "attempts": 16,
       "successes": 0,
@@ -2496,21 +2667,6 @@
       "failureCounts": {
         "proxy_unavailable": 8
       },
-      "regionSources": {
-        "node_name": 1
-      },
-      "evidence": "insufficient_sample",
-      "minNodes": 20
-    },
-    "ca|http": {
-      "region": "ca",
-      "protocol": "http",
-      "nodes": 1,
-      "attempts": 8,
-      "successes": 8,
-      "failures": 0,
-      "successRate": 1,
-      "failureCounts": {},
       "regionSources": {
         "node_name": 1
       },
@@ -2551,9 +2707,9 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "jp|http": {
-      "region": "jp",
-      "protocol": "http",
+    "hk|socks5": {
+      "region": "hk",
+      "protocol": "socks5",
       "nodes": 1,
       "attempts": 8,
       "successes": 0,
@@ -2568,17 +2724,15 @@
       "evidence": "insufficient_sample",
       "minNodes": 20
     },
-    "tw|vless": {
-      "region": "tw",
-      "protocol": "vless",
+    "hk|ss": {
+      "region": "hk",
+      "protocol": "ss",
       "nodes": 1,
       "attempts": 8,
-      "successes": 0,
-      "failures": 8,
-      "successRate": 0,
-      "failureCounts": {
-        "proxy_unavailable": 8
-      },
+      "successes": 8,
+      "failures": 0,
+      "successRate": 1,
+      "failureCounts": {},
       "regionSources": {
         "node_name": 1
       },
@@ -2607,10 +2761,46 @@
       "protocol": "socks5",
       "nodes": 1,
       "attempts": 8,
-      "successes": 8,
-      "failures": 0,
-      "successRate": 1,
-      "failureCounts": {},
+      "successes": 0,
+      "failures": 8,
+      "successRate": 0,
+      "failureCounts": {
+        "timeout": 8
+      },
+      "regionSources": {
+        "node_name": 1
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "us|hysteria2": {
+      "region": "us",
+      "protocol": "hysteria2",
+      "nodes": 1,
+      "attempts": 8,
+      "successes": 6,
+      "failures": 2,
+      "successRate": 0.75,
+      "failureCounts": {
+        "timeout": 2
+      },
+      "regionSources": {
+        "node_name": 1
+      },
+      "evidence": "insufficient_sample",
+      "minNodes": 20
+    },
+    "us|socks5": {
+      "region": "us",
+      "protocol": "socks5",
+      "nodes": 1,
+      "attempts": 8,
+      "successes": 0,
+      "failures": 8,
+      "successRate": 0,
+      "failureCounts": {
+        "timeout": 8
+      },
       "regionSources": {
         "node_name": 1
       },
@@ -2622,11 +2812,11 @@
       "protocol": "trojan",
       "nodes": 1,
       "attempts": 8,
-      "successes": 0,
-      "failures": 8,
-      "successRate": 0,
+      "successes": 4,
+      "failures": 4,
+      "successRate": 0.5,
       "failureCounts": {
-        "proxy_unavailable": 8
+        "timeout": 4
       },
       "regionSources": {
         "node_name": 1
